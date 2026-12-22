@@ -1,70 +1,54 @@
 (function () {
   document.addEventListener('DOMContentLoaded', function () {
-    // 1. Draw the 2-ring donut centered on .canvas-bg (89, 57 on the 220x127 canvas)
+    // 1. Replace jqPlot canvas + scattered spans with a single unified SVG donut chart
     var chartLi = document.getElementById('fixed-chart-score');
     if (chartLi) {
-      var canvases = chartLi.querySelectorAll('canvas.jqplot-series-canvas');
-      var targetCanvas = canvases[canvases.length - 1] || chartLi.querySelector('canvas');
-      if (targetCanvas) {
-        var ctx = targetCanvas.getContext('2d');
-        ctx.clearRect(0, 0, targetCanvas.width, targetCanvas.height);
-        var cx = 89;
-        var cy = 57;
+      var legend = chartLi.querySelector('table.jqplot-table-legend');
+      var legendClone = legend ? legend.cloneNode(true) : null;
 
-        // Soft shadow under donut
-        ctx.save();
-        ctx.shadowColor = 'rgba(0,0,0,0.18)';
-        ctx.shadowBlur = 7;
-        ctx.shadowOffsetY = 2;
-        ctx.beginPath();
-        ctx.arc(cx, cy, 56, 0, Math.PI * 2);
-        ctx.fillStyle = '#fff';
-        ctx.fill();
-        ctx.restore();
+      chartLi.innerHTML = '';
+      chartLi.style.display = 'flex';
+      chartLi.style.alignItems = 'center';
+      chartLi.style.justifyContent = 'center';
+      chartLi.style.gap = '6px';
+      chartLi.style.height = '160px';
 
-        var drawRing = function (rOuter, rInner, startDeg, segments) {
-          var startAngle = (startDeg * Math.PI) / 180;
-          segments.forEach(function (seg) {
-            var angle = (seg.val / seg.total) * Math.PI * 2;
-            ctx.beginPath();
-            ctx.arc(cx, cy, rOuter, startAngle, startAngle + angle);
-            ctx.arc(cx, cy, rInner, startAngle + angle, startAngle, true);
-            ctx.closePath();
-            ctx.fillStyle = seg.color;
-            ctx.fill();
-            startAngle += angle;
-          });
-        };
+      var svgNS = 'http://www.w3.org/2000/svg';
+      var svg = document.createElementNS(svgNS, 'svg');
+      svg.setAttribute('viewBox', '0 0 160 160');
+      svg.setAttribute('width', '148');
+      svg.setAttribute('height', '148');
+      svg.style.cssText = 'flex-shrink:0;filter:drop-shadow(0 3px 5px rgba(0,0,0,0.16));';
+      svg.innerHTML =
+        // Outer ring (r=61, C=383.3): pink 6 (19.2px at 54..72 deg) + blue 114 (364.1px)
+        '<circle cx="80" cy="80" r="61" fill="none" stroke="#f2dcdc" stroke-width="14"/>' +
+        '<circle cx="80" cy="80" r="61" fill="none" stroke="#8eaee3" stroke-width="14" stroke-dasharray="364.1 19.2" stroke-dashoffset="-76.7" transform="rotate(-90 80 80)"/>' +
+        // Inner ring (r=46, C=289.0) rotated -5deg so 13 starts just left of 12 o'clock
+        '<circle cx="80" cy="80" r="46" fill="none" stroke="#4c79c4" stroke-width="14" stroke-dasharray="32.1 256.9" stroke-dashoffset="0" transform="rotate(-95 80 80)"/>' +
+        '<circle cx="80" cy="80" r="46" fill="none" stroke="#22b1bf" stroke-width="14" stroke-dasharray="22.5 266.5" stroke-dashoffset="-32.1" transform="rotate(-95 80 80)"/>' +
+        '<circle cx="80" cy="80" r="46" fill="none" stroke="#f77c05" stroke-width="14" stroke-dasharray="122.0 167.0" stroke-dashoffset="-54.6" transform="rotate(-95 80 80)"/>' +
+        '<circle cx="80" cy="80" r="46" fill="none" stroke="#6fa8dc" stroke-width="14" stroke-dasharray="58.6 230.4" stroke-dashoffset="-176.6" transform="rotate(-95 80 80)"/>' +
+        '<circle cx="80" cy="80" r="46" fill="none" stroke="#39b5b0" stroke-width="14" stroke-dasharray="53.8 235.2" stroke-dashoffset="-235.2" transform="rotate(-95 80 80)"/>' +
+        // Center circle: 120 졸업기준 학점
+        '<circle cx="80" cy="80" r="32" fill="#f3f5f6"/>' +
+        '<text x="80" y="72" font-size="14.5" font-weight="700" fill="#222" text-anchor="middle">120</text>' +
+        '<text x="80" y="85" font-size="10" font-weight="600" fill="#444" text-anchor="middle">졸업기준</text>' +
+        '<text x="80" y="97" font-size="10" font-weight="600" fill="#444" text-anchor="middle">학점</text>' +
+        // Segment labels centered cleanly inside each arc
+        '<text x="61" y="42" font-size="9" fill="#fff" font-weight="700" text-anchor="middle">15</text>' +
+        '<text x="93" y="39" font-size="9" fill="#fff" font-weight="700" text-anchor="middle">13</text>' +
+        '<text x="114" y="54" font-size="9" fill="#fff" font-weight="700" text-anchor="middle">9</text>' +
+        '<text x="134" y="54" font-size="9" fill="#333" font-weight="700" text-anchor="middle">6</text>' +
+        '<text x="95" y="127" font-size="9" fill="#fff" font-weight="700" text-anchor="middle">51</text>' +
+        '<text x="35" y="86" font-size="9" fill="#fff" font-weight="700" text-anchor="middle">24</text>' +
+        '<text x="27" y="114" font-size="9" fill="#333" font-weight="700" text-anchor="middle">114</text>';
 
-        // Outer ring: 6 (미취득, pink) at ~1:30-2:30, 114 (취득, soft blue) for the rest
-        drawRing(56, 43, -45, [
-          { val: 6, total: 120, color: '#f2dcdc' },
-          { val: 114, total: 120, color: '#9bb6e4' }
-        ]);
-
-        // Inner ring: 13 (top-right), 9 (right), 51 (bottom), 24 (left), 15 (top-left)
-        var innerTotal = 13 + 9 + 51 + 24 + 15;
-        drawRing(43, 29, -90, [
-          { val: 13, total: innerTotal, color: '#4c79c4' },
-          { val: 9, total: innerTotal, color: '#22b1bf' },
-          { val: 51, total: innerTotal, color: '#f77c05' },
-          { val: 24, total: innerTotal, color: '#6fa8dc' },
-          { val: 15, total: innerTotal, color: '#39b5b0' }
-        ]);
-
-        // Position data labels cleanly inside each ring
-        var labels = chartLi.querySelectorAll('.jqplot-data-label');
-        labels.forEach(function (el) {
-          el.style.zIndex = '5';
-          el.style.fontWeight = '700';
-          el.style.fontSize = '11px';
-          var txt = el.textContent.trim();
-          if (txt === '114' || txt === '6') {
-            el.style.color = '#333';
-          } else {
-            el.style.color = '#fff';
-          }
-        });
+      chartLi.appendChild(svg);
+      if (legendClone) {
+        legendClone.style.position = 'static';
+        legendClone.style.width = 'auto';
+        legendClone.style.flexShrink = '0';
+        chartLi.appendChild(legendClone);
       }
     }
 
