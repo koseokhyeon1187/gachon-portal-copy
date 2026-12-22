@@ -124,6 +124,10 @@
             <span>공시성적조회</span>
             <span class="mdi-tab-close" data-close-tab="public-grade">✕</span>
           </div>
+          <div class="mdi-tab" data-tab="all-grade">
+            <span>전체성적조회</span>
+            <span class="mdi-tab-close" data-close-tab="all-grade">✕</span>
+          </div>
         </div>
         <div class="mdi-tools">
           <button type="button" class="mdi-tool-btn" title="즐겨찾기">🔖</button>
@@ -275,18 +279,26 @@
             <span style="color:#5b8ec9;">◉</span>
             <span>성적관리(GRADE-) &gt; 현재학기 성적조회</span>
           </div>
-          <span class="status-msg">조회되었습니다.</span>
+          <span class="status-msg" id="current-grade-status">조회되었습니다.</span>
         </div>
 
         <div class="filter-bar">
           <div class="filter-fields">
             <div class="filter-group">
-              <label class="filter-label">년도<span class="req-star">*</span></label>
-              <input type="text" class="info-input" value="2026" readonly style="width:70px;" />
+              <label class="filter-label" for="current-year-select">년도<span class="req-star">*</span></label>
+              <select id="current-year-select" class="info-select" style="width:80px;">
+                <option value="2026" selected>2026</option>
+                <option value="2025">2025</option>
+                <option value="2022">2022</option>
+                <option value="2021">2021</option>
+              </select>
             </div>
             <div class="filter-group">
-              <label class="filter-label">학기<span class="req-star">*</span></label>
-              <input type="text" class="info-input" value="2학기" readonly style="width:70px;" />
+              <label class="filter-label" for="current-sem-select">학기<span class="req-star">*</span></label>
+              <select id="current-sem-select" class="info-select" style="width:80px;">
+                <option value="1학기" selected>1학기</option>
+                <option value="2학기">2학기</option>
+              </select>
             </div>
             <div class="filter-group">
               <label class="filter-label">학번/성명<span class="req-star">*</span></label>
@@ -295,8 +307,10 @@
               <input type="text" class="info-input" value="고석현" readonly style="width:95px;" />
             </div>
           </div>
-          <button type="button" class="btn-search">🔍 조회</button>
+          <button type="button" class="btn-search" id="btn-current-grade-search">🔍 조회</button>
         </div>
+
+        <div class="grade-summary-bar" id="current-grade-summary"></div>
 
         <div class="sub-section-header">
           <div class="sub-section-title"><span>◔</span> 현재학기 성적조회</div>
@@ -306,17 +320,10 @@
         <table class="grade-data-table">
           <thead>
             <tr>
-              <th>교과목명</th><th>이수구분</th><th>학점</th><th>등급</th><th>평점</th><th>재수강</th><th>담당교수</th>
+              <th>년도</th><th>학기</th><th>교과목명</th><th>이수구분</th><th>학점</th><th>등급</th><th>평점</th><th>재수강</th><th>담당교수</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td>컴퓨터네트워크</td><td>전공선택</td><td>3</td><td>A+</td><td>4.5</td><td>N</td><td>홍길동</td>
-            </tr>
-            <tr>
-              <td>소프트웨어공학</td><td>전공필수</td><td>3</td><td>A0</td><td>4.0</td><td>N</td><td>김가천</td>
-            </tr>
-          </tbody>
+          <tbody id="current-grade-tbody"></tbody>
         </table>
       </section>
 
@@ -333,12 +340,20 @@
         <div class="filter-bar">
           <div class="filter-fields">
             <div class="filter-group">
-              <label class="filter-label">년도<span class="req-star">*</span></label>
-              <input type="text" class="info-input" value="2026" readonly style="width:70px;" />
+              <label class="filter-label" for="public-year-select">년도<span class="req-star">*</span></label>
+              <select id="public-year-select" class="info-select" style="width:80px;">
+                <option value="2026" selected>2026</option>
+                <option value="2025">2025</option>
+                <option value="2022">2022</option>
+                <option value="2021">2021</option>
+              </select>
             </div>
             <div class="filter-group">
-              <label class="filter-label">학기<span class="req-star">*</span></label>
-              <input type="text" class="info-input" value="2학기" readonly style="width:70px;" />
+              <label class="filter-label" for="public-sem-select">학기<span class="req-star">*</span></label>
+              <select id="public-sem-select" class="info-select" style="width:80px;">
+                <option value="2학기" selected>2학기</option>
+                <option value="1학기">1학기</option>
+              </select>
             </div>
             <div class="filter-group">
               <label class="filter-label">학번/성명<span class="req-star">*</span></label>
@@ -416,9 +431,129 @@
           </thead>
           <tbody id="public-grade-tbody"></tbody>
         </table>
-        <div class="grade-empty-area" id="public-grade-empty"></div>
+        <div class="grade-empty-area" id="public-grade-empty">조회된 공시성적이 없습니다. (2026년 1학기 또는 이전 학기를 선택 후 조회하세요.)</div>
+      </section>
+
+      <!-- Screen 4: 전체성적조회 -->
+      <section class="info-screen" id="screen-all-grade">
+        <div class="breadcrumb-row">
+          <div class="breadcrumb-text">
+            <span style="color:#5b8ec9;">◉</span>
+            <span>성적관리(GRADE-) &gt; 전체성적조회</span>
+          </div>
+          <span class="status-msg" id="all-grade-status">총 47과목 / 취득학점 114학점이 조회되었습니다.</span>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-fields">
+            <div class="filter-group">
+              <label class="filter-label" for="all-year-select">년도</label>
+              <select id="all-year-select" class="info-select" style="width:80px;">
+                <option value="all" selected>전체</option>
+                <option value="2026">2026</option>
+                <option value="2025">2025</option>
+                <option value="2022">2022</option>
+                <option value="2021">2021</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label class="filter-label" for="all-sem-select">학기</label>
+              <select id="all-sem-select" class="info-select" style="width:80px;">
+                <option value="all" selected>전체</option>
+                <option value="1학기">1학기</option>
+                <option value="2학기">2학기</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label class="filter-label" for="all-cat-select">이수구분</label>
+              <select id="all-cat-select" class="info-select" style="width:90px;">
+                <option value="all" selected>전체</option>
+                <option value="전필">전필</option>
+                <option value="전선">전선</option>
+                <option value="교필">교필</option>
+                <option value="교선">교선</option>
+                <option value="계교">계교</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label class="filter-label" for="all-keyword-input">교과목명</label>
+              <input type="text" id="all-keyword-input" class="info-input" placeholder="과목명 검색" style="width:130px;" />
+            </div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn-search" id="btn-all-grade-search">🔍 조회</button>
+            <button type="button" class="btn-save" id="btn-open-report">🖨 전체 성적(이수구분별) 보고서</button>
+          </div>
+        </div>
+
+        <div class="grade-summary-bar" id="all-grade-summary"></div>
+
+        <table class="grade-data-table">
+          <thead>
+            <tr>
+              <th>년도</th>
+              <th>학기</th>
+              <th>영역/구분</th>
+              <th>교과목명</th>
+              <th>이수구분</th>
+              <th>학점</th>
+              <th>등급</th>
+              <th>평점</th>
+            </tr>
+          </thead>
+          <tbody id="all-grade-tbody"></tbody>
+        </table>
       </section>
     </main>
+  </div>
+
+  <!-- Report Viewer Modal (전체 성적(이수구분별)) -->
+  <div class="report-modal-backdrop" id="report-modal">
+    <div class="report-viewer-shell">
+      <div class="report-toolbar">
+        <div class="report-toolbar-left">
+          <span>보고서 뷰어</span>
+          <span style="opacity:0.6;">|</span>
+          <span>1 / 1</span>
+          <span style="opacity:0.6;">|</span>
+          <span>100%</span>
+          <button type="button" class="report-tool-btn" onclick="window.print()">🖨 인쇄</button>
+        </div>
+        <button type="button" class="report-tool-btn" id="btn-close-report">✕ 닫기</button>
+      </div>
+      <div class="report-canvas">
+        <div class="report-paper">
+          <div class="report-paper-header">
+            <div style="width:120px;"></div>
+            <div class="report-paper-title">전 체 성 적 (이수구분별)</div>
+            <div class="report-paper-meta">
+              <div>Date : 2026.12.22</div>
+              <div>Page : 1 of 1</div>
+            </div>
+          </div>
+          <div class="report-student-line">
+            <span>학번 : <strong>202135907</strong></span>
+            <span>성명 : <strong>고석현</strong></span>
+            <span>학과 : <strong>컴퓨터공학부(컴퓨터공학전공)</strong></span>
+          </div>
+          <div class="report-columns">
+            <table class="report-table">
+              <thead>
+                <tr><th>연도</th><th>학기</th><th>교과목명</th><th>이수</th><th>학점</th><th>등급</th></tr>
+              </thead>
+              <tbody id="report-left-tbody"></tbody>
+            </table>
+            <table class="report-table">
+              <thead>
+                <tr><th>연도</th><th>학기</th><th>교과목명</th><th>이수</th><th>학점</th><th>등급</th></tr>
+              </thead>
+              <tbody id="report-right-tbody"></tbody>
+            </table>
+          </div>
+          <div class="report-paper-footer">가천대학교</div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script src="app.js"></script>
