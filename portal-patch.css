@@ -11,20 +11,14 @@ body.theme01 {
   background: linear-gradient(90deg, #1b3b7c 0%, #244c99 50%, #1b3b7c 100%) !important;
 }
 
-#top_wrap .top_menu,
-#top_wrap .gnb_menu,
-.gnb_box {
+#top_wrap .major_menu_area {
   background: #3e63a4 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
 }
 
 #top_wrap a,
 #top_wrap span,
 #top_wrap li {
-  color: #fff !important;
-}
-
-#top_wrap .btn_time,
-#top_wrap .btn_time * {
   color: #fff !important;
 }
 
@@ -54,8 +48,42 @@ body.theme01 {
   display: none !important;
 }
 
+/* Prevent second row of quicklinks from peeking at bottom */
 .quick_wrap,
 .quick_box,
-#quicklinkLayer {
+#quicklinkLayer,
+#quicklinkLayer .quick_list,
+#quicklinkLayer ul {
   overflow: hidden !important;
+}
+
+#quicklinkLayer ul {
+  height: 66px !important;
+}
+
+#quicklinkLayer ul li {
+  height: 66px !important;
+  overflow: hidden !important;
+}
+
+#quicklinkLayer ul li:nth-child(n+8) {
+  display: none !important;
+}
+
+/* Library campus toggle (글로벌) */
+.ptl050 .switch {
+  background: #4e637a !important;
+  border-radius: 14px !important;
+  border: 1px solid #3f5266 !important;
+}
+
+.ptl050 .switch .lang-wrap span {
+  color: #fff !important;
+  font-weight: 600 !important;
+}
+
+.ptl050 .switch .switch-handle {
+  background: #fff !important;
+  border-radius: 50% !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25) !important;
 }
