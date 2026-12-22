@@ -19,20 +19,20 @@ const COURSE_RECORDS = [
   // 사회와역사 (2)
   { year: '2025', sem: '1학기', area: '사회와역사', name: '동남아시아 지역의 이해', cat: '교선', credit: 2, grade: 'B+', prof: '박준호', email: 'jhpark@gachon.ac.kr', phone: '031-750-5103' },
   // 자연과학 (2)
-  { year: '2022', sem: '2학기', area: '자연과학', name: '플랫폼 혁명의 이해', cat: '교선', credit: 2, grade: 'A0', prof: '정우성', email: 'wsjung@gachon.ac.kr', phone: '031-750-5104' },
+  { year: '2022', sem: '2학기', area: '자연과학', name: '플랫폼 혁명의 이해', cat: '교선', credit: 2, grade: 'A0', prof: '정현우', email: 'hwjung@gachon.ac.kr', phone: '031-750-5104' },
   // 세계와언어 (2)
   { year: '2022', sem: '1학기', area: '세계와언어', name: '독일문화의 이해', cat: '교선', credit: 2, grade: 'A+', prof: '최유진', email: 'yjchoi@gachon.ac.kr', phone: '031-750-5105' },
   // 계열교양 (9)
   { year: '2021', sem: '1학기', area: '계열교양', name: '파이썬', cat: '계교', credit: 3, grade: 'A0', prof: '오상엽', email: 'syoh@gachon.ac.kr', phone: '031-750-5201' },
   { year: '2021', sem: '1학기', area: '계열교양', name: '프로그램논리', cat: '계교', credit: 3, grade: 'A+', prof: '김태훈', email: 'thkim@gachon.ac.kr', phone: '031-750-5202' },
-  { year: '2022', sem: '1학기', area: '계열교양', name: '확률과 통계', cat: '계교', credit: 3, grade: 'A0', prof: '이현우', email: 'hwlee@gachon.ac.kr', phone: '031-750-5203' },
+  { year: '2022', sem: '1학기', area: '계열교양', name: '확률과 통계', cat: '계교', credit: 3, grade: 'A0', prof: '이성진', email: 'sjlee@gachon.ac.kr', phone: '031-750-5203' },
   // 교양필수 (9)
   { year: '2021', sem: '1학기', area: '교양필수', name: '인성세미나', cat: '교필', credit: 1, grade: 'P', prof: '송미라', email: 'mrsong@gachon.ac.kr', phone: '031-750-5301' },
   { year: '2021', sem: '1학기', area: '교양필수', name: '한국사', cat: '교필', credit: 2, grade: 'A0', prof: '한지훈', email: 'jhhan@gachon.ac.kr', phone: '031-750-5302' },
   { year: '2021', sem: '2학기', area: '교양필수', name: '창의 NTree', cat: '교필', credit: 1, grade: 'P', prof: '윤소희', email: 'shyun@gachon.ac.kr', phone: '031-750-5303' },
-  { year: '2025', sem: '2학기', area: '교양필수', name: '취·창업 진로세미나', cat: '교필', credit: 1, grade: 'P', prof: '강동원', email: 'dwkang@gachon.ac.kr', phone: '031-750-5304' },
-  { year: '2021', sem: '1학기', area: '교양필수', name: 'College English 1', cat: '교필', credit: 1, grade: 'A0', prof: 'Emily Park', email: 'epark@gachon.ac.kr', phone: '031-750-5305' },
-  { year: '2021', sem: '2학기', area: '교양필수', name: 'College English 2', cat: '교필', credit: 1, grade: 'B+', prof: 'David Kim', email: 'dkim@gachon.ac.kr', phone: '031-750-5306' },
+  { year: '2025', sem: '2학기', area: '교양필수', name: '취·창업 진로세미나', cat: '교필', credit: 1, grade: 'P', prof: '강민규', email: 'mgkang@gachon.ac.kr', phone: '031-750-5304' },
+  { year: '2021', sem: '1학기', area: '교양필수', name: 'College English 1', cat: '교필', credit: 1, grade: 'A0', prof: '박은영', email: 'eypark@gachon.ac.kr', phone: '031-750-5305' },
+  { year: '2021', sem: '2학기', area: '교양필수', name: 'College English 2', cat: '교필', credit: 1, grade: 'B+', prof: '김도윤', email: 'dykim@gachon.ac.kr', phone: '031-750-5306' },
   { year: '2021', sem: '2학기', area: '교양필수', name: '과학기술글쓰기', cat: '교필', credit: 2, grade: 'A+', prof: '조은별', email: 'ebcho@gachon.ac.kr', phone: '031-750-5307' },
   // [기초]창의와사고 (4)
   { year: '2021', sem: '1학기', area: '[기초]창의와사고', name: '역사와 상상력', cat: '교선', credit: 2, grade: 'A+', prof: '서민재', email: 'mjseo@gachon.ac.kr', phone: '031-750-5311' },
@@ -46,31 +46,31 @@ const COURSE_RECORDS = [
   { year: '2022', sem: '2학기', area: '[기초]사회봉사', name: '사회봉사', cat: '교필', credit: 0, grade: 'P', prof: '학생처', email: 'volunteer@gachon.ac.kr', phone: '031-750-5000' },
   // 전선 (51 취득)
   { year: '2021', sem: '2학기', area: '전선', name: '이산수학', cat: '전선', credit: 3, grade: 'A+', prof: '이도현', email: 'dhlee@gachon.ac.kr', phone: '031-750-5501' },
-  { year: '2022', sem: '1학기', area: '전선', name: 'C++', cat: '전선', credit: 3, grade: 'C+', prof: '김철수', email: 'cskim@gachon.ac.kr', phone: '031-750-5502' },
-  { year: '2022', sem: '1학기', area: '전선', name: '리눅스', cat: '전선', credit: 3, grade: 'A0', prof: '박영희', email: 'yhpark@gachon.ac.kr', phone: '031-750-5503' },
+  { year: '2022', sem: '1학기', area: '전선', name: 'C++', cat: '전선', credit: 3, grade: 'C+', prof: '김영진', email: 'yjkim@gachon.ac.kr', phone: '031-750-5502' },
+  { year: '2022', sem: '1학기', area: '전선', name: '리눅스', cat: '전선', credit: 3, grade: 'A0', prof: '박상훈', email: 'shpark@gachon.ac.kr', phone: '031-750-5503' },
   { year: '2022', sem: '1학기', area: '전선', name: '웹프로그래밍', cat: '전선', credit: 3, grade: 'A0', prof: '최민준', email: 'mjchoi@gachon.ac.kr', phone: '031-750-5504' },
   { year: '2022', sem: '2학기', area: '전선', name: '데이터통신', cat: '전선', credit: 3, grade: 'C+', prof: '강수진', email: 'sjkang@gachon.ac.kr', phone: '031-750-5505' },
   { year: '2022', sem: '2학기', area: '전선', name: '컴퓨터그래픽스', cat: '전선', credit: 3, grade: 'A0', prof: '정태호', email: 'thjung@gachon.ac.kr', phone: '031-750-5506' },
-  { year: '2025', sem: '1학기', area: '전선', name: '소프트웨어공학', cat: '전선', credit: 3, grade: 'B+', prof: '홍길동', email: 'gdhong@gachon.ac.kr', phone: '031-750-5507' },
-  { year: '2025', sem: '1학기', area: '전선', name: '알고리즘', cat: '전선', credit: 3, grade: 'B+', prof: '유재석', email: 'jsyoo@gachon.ac.kr', phone: '031-750-5508' },
-  { year: '2025', sem: '1학기', area: '전선', name: '영상처리', cat: '전선', credit: 3, grade: 'C+', prof: '김종국', email: 'jgkim@gachon.ac.kr', phone: '031-750-5509' },
+  { year: '2025', sem: '1학기', area: '전선', name: '소프트웨어공학', cat: '전선', credit: 3, grade: 'B+', prof: '조성민', email: 'smcho@gachon.ac.kr', phone: '031-750-5507' },
+  { year: '2025', sem: '1학기', area: '전선', name: '알고리즘', cat: '전선', credit: 3, grade: 'B+', prof: '윤재원', email: 'jwyun@gachon.ac.kr', phone: '031-750-5508' },
+  { year: '2025', sem: '1학기', area: '전선', name: '영상처리', cat: '전선', credit: 3, grade: 'C+', prof: '김정우', email: 'jwkim@gachon.ac.kr', phone: '031-750-5509' },
   { year: '2025', sem: '1학기', area: '전선', name: '인공지능개론', cat: '전선', credit: 3, grade: 'A+', prof: '오상엽', email: 'syoh@gachon.ac.kr', phone: '031-750-5510' },
   { year: '2025', sem: '2학기', area: '전선', name: '기계학습프로그래밍', cat: '전선', credit: 3, grade: 'B+', prof: '오상엽', email: 'syoh@gachon.ac.kr', phone: '031-750-5511' },
-  { year: '2025', sem: '2학기', area: '전선', name: '데이터처리프로그래밍', cat: '전선', credit: 3, grade: 'A+', prof: '이광수', email: 'kslee@gachon.ac.kr', phone: '031-750-5512' },
-  { year: '2025', sem: '2학기', area: '전선', name: '디지털콘텐츠기획', cat: '전선', credit: 3, grade: 'B+', prof: '송지효', email: 'jhsong@gachon.ac.kr', phone: '031-750-5513' },
-  { year: '2025', sem: '2학기', area: '전선', name: '클라우드 네이티브', cat: '전선', credit: 3, grade: 'F', prof: '하동훈', email: 'dhha@gachon.ac.kr', phone: '031-750-5514' },
-  { year: '2026', sem: '1학기', area: '전선', name: '모바일프로그래밍', cat: '전선', credit: 3, grade: 'B+', prof: '김가천', email: 'gckim@gachon.ac.kr', phone: '031-750-5515' },
-  { year: '2026', sem: '1학기', area: '전선', name: '블록체인개론', cat: '전선', credit: 3, grade: 'B+', prof: '이성계', email: 'sglee@gachon.ac.kr', phone: '031-750-5516' },
-  { year: '2026', sem: '1학기', area: '전선', name: '웹DB프로그래밍', cat: '전선', credit: 3, grade: 'A0', prof: '박지성', email: 'jspak@gachon.ac.kr', phone: '031-750-5517' },
+  { year: '2025', sem: '2학기', area: '전선', name: '데이터처리프로그래밍', cat: '전선', credit: 3, grade: 'A+', prof: '이상민', email: 'smlee@gachon.ac.kr', phone: '031-750-5512' },
+  { year: '2025', sem: '2학기', area: '전선', name: '디지털콘텐츠기획', cat: '전선', credit: 3, grade: 'B+', prof: '송혜진', email: 'hjsong@gachon.ac.kr', phone: '031-750-5513' },
+  { year: '2025', sem: '2학기', area: '전선', name: '클라우드 네이티브', cat: '전선', credit: 3, grade: 'F', prof: '하준서', email: 'jsha@gachon.ac.kr', phone: '031-750-5514' },
+  { year: '2026', sem: '1학기', area: '전선', name: '모바일프로그래밍', cat: '전선', credit: 3, grade: 'B+', prof: '김동현', email: 'dhkim@gachon.ac.kr', phone: '031-750-5515' },
+  { year: '2026', sem: '1학기', area: '전선', name: '블록체인개론', cat: '전선', credit: 3, grade: 'B+', prof: '이준영', email: 'jylee@gachon.ac.kr', phone: '031-750-5516' },
+  { year: '2026', sem: '1학기', area: '전선', name: '웹DB프로그래밍', cat: '전선', credit: 3, grade: 'A0', prof: '박지훈', email: 'jhpark2@gachon.ac.kr', phone: '031-750-5517' },
   { year: '2026', sem: '1학기', area: '전선', name: '종합프로젝트', cat: '전선', credit: 3, grade: 'A0', prof: '오상엽', email: 'syoh@gachon.ac.kr', phone: '031-750-5518' },
   // 전필 (24)
   { year: '2021', sem: '1학기', area: '전필', name: '컴퓨터공학개론', cat: '전필', credit: 3, grade: 'A+', prof: '오상엽', email: 'syoh@gachon.ac.kr', phone: '031-750-5601' },
-  { year: '2021', sem: '2학기', area: '전필', name: 'C언어', cat: '전필', credit: 3, grade: 'B+', prof: '김철수', email: 'cskim@gachon.ac.kr', phone: '031-750-5602' },
-  { year: '2021', sem: '2학기', area: '전필', name: '컴퓨터구조', cat: '전필', credit: 3, grade: 'B+', prof: '박진영', email: 'jypark@gachon.ac.kr', phone: '031-750-5603' },
-  { year: '2022', sem: '1학기', area: '전필', name: '자료구조', cat: '전필', credit: 3, grade: 'B+', prof: '이수만', email: 'smlee@gachon.ac.kr', phone: '031-750-5604' },
-  { year: '2022', sem: '2학기', area: '전필', name: 'JAVA', cat: '전필', credit: 3, grade: 'B0', prof: '양현석', email: 'hsyang@gachon.ac.kr', phone: '031-750-5605' },
-  { year: '2022', sem: '2학기', area: '전필', name: '데이터베이스', cat: '전필', credit: 3, grade: 'B0', prof: '방시혁', email: 'shbang@gachon.ac.kr', phone: '031-750-5606' },
-  { year: '2022', sem: '2학기', area: '전필', name: '운영체제', cat: '전필', credit: 3, grade: 'B0', prof: '서태지', email: 'tjseo@gachon.ac.kr', phone: '031-750-5607' },
+  { year: '2021', sem: '2학기', area: '전필', name: 'C언어', cat: '전필', credit: 3, grade: 'B+', prof: '김영진', email: 'yjkim@gachon.ac.kr', phone: '031-750-5602' },
+  { year: '2021', sem: '2학기', area: '전필', name: '컴퓨터구조', cat: '전필', credit: 3, grade: 'B+', prof: '박민재', email: 'mjpark@gachon.ac.kr', phone: '031-750-5603' },
+  { year: '2022', sem: '1학기', area: '전필', name: '자료구조', cat: '전필', credit: 3, grade: 'B+', prof: '이승우', email: 'swlee@gachon.ac.kr', phone: '031-750-5604' },
+  { year: '2022', sem: '2학기', area: '전필', name: 'JAVA', cat: '전필', credit: 3, grade: 'B0', prof: '양진호', email: 'jhyang@gachon.ac.kr', phone: '031-750-5605' },
+  { year: '2022', sem: '2학기', area: '전필', name: '데이터베이스', cat: '전필', credit: 3, grade: 'B0', prof: '신동욱', email: 'dwshin@gachon.ac.kr', phone: '031-750-5606' },
+  { year: '2022', sem: '2학기', area: '전필', name: '운영체제', cat: '전필', credit: 3, grade: 'B0', prof: '서준혁', email: 'jhseo@gachon.ac.kr', phone: '031-750-5607' },
   { year: '2025', sem: '2학기', area: '전필', name: 'P-실무프로젝트', cat: '전필', credit: 3, grade: 'A0', prof: '오상엽', email: 'syoh@gachon.ac.kr', phone: '031-750-5608' },
 ];
 
@@ -328,6 +328,20 @@ function initInfoPage() {
     window.location.href = 'index.html';
   });
 
+  // 1b. Mobile Sidebar Drawer
+  const mobileToggle = document.getElementById('mobile-menu-toggle');
+  const sidebarEl = document.getElementById('info-sidebar');
+  const backdropEl = document.getElementById('sidebar-backdrop');
+  const closeMobileMenu = () => {
+    sidebarEl?.classList.remove('mobile-open');
+    backdropEl?.classList.remove('open');
+  };
+  mobileToggle?.addEventListener('click', () => {
+    const isOpen = sidebarEl?.classList.toggle('mobile-open');
+    backdropEl?.classList.toggle('open', !!isOpen);
+  });
+  backdropEl?.addEventListener('click', closeMobileMenu);
+
   // 2. Sidebar Accordion
   document.querySelectorAll('.menu-group-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -351,7 +365,9 @@ function initInfoPage() {
   // 4. MDI Tabs & Screen Switching
   const activateTab = (tabId) => {
     document.querySelectorAll('.mdi-tab').forEach((t) => {
-      t.classList.toggle('active', t.dataset.tab === tabId);
+      const isActive = t.dataset.tab === tabId;
+      t.classList.toggle('active', isActive);
+      if (isActive) t.scrollIntoView({ inline: 'nearest', block: 'nearest' });
     });
     document.querySelectorAll('.info-screen').forEach((s) => {
       s.classList.toggle('active', s.id === `screen-${tabId}`);
@@ -359,6 +375,7 @@ function initInfoPage() {
     document.querySelectorAll('.menu-leaf-item[data-open-tab]').forEach((item) => {
       item.classList.toggle('active', item.dataset.openTab === tabId);
     });
+    closeMobileMenu();
   };
 
   document.querySelectorAll('.mdi-tab').forEach((tab) => {

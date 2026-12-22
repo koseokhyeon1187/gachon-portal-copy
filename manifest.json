@@ -1,0 +1,16 @@
+{
+  "name": "가천대학교 포털시스템",
+  "short_name": "가천포털",
+  "description": "가천대학교 포털시스템 및 학사행정시스템 웹앱",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#dceaf7",
+  "theme_color": "#1b3b7c",
+  "icons": [
+    {
+      "src": "./assets/gachon-logo.png",
+      "sizes": "275x217",
+      "type": "image/png"
+    }
+  ]
+}
