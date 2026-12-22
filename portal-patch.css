@@ -2,18 +2,19 @@
 body.theme01 {
   background-color: #cde0f5 !important;
   background-image:
+    linear-gradient(180deg, #1b3b7c 0px, #1b3b7c 65px, #3e63a4 65px, #3e63a4 110px, transparent 110px),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'%3E%3Cpolygon points='0,0 180,0 90,140' fill='%23ffffff' fill-opacity='0.28'/%3E%3Cpolygon points='180,0 380,0 260,170' fill='%23b5d1f0' fill-opacity='0.32'/%3E%3Cpolygon points='380,0 600,0 490,150' fill='%23ffffff' fill-opacity='0.22'/%3E%3Cpolygon points='0,140 90,140 40,320' fill='%23b8d4f2' fill-opacity='0.25'/%3E%3Cpolygon points='90,140 260,170 180,340' fill='%23ffffff' fill-opacity='0.3'/%3E%3Cpolygon points='260,170 490,150 370,360' fill='%23a9c8ec' fill-opacity='0.22'/%3E%3Cpolygon points='490,150 600,150 560,350' fill='%23ffffff' fill-opacity='0.25'/%3E%3C/svg%3E"),
     linear-gradient(180deg, #b8d3ef 0%, #d9e9f8 50%, #ebf3fc 100%) !important;
-  background-size: 900px 600px, cover !important;
+  background-size: 100% 100%, 900px 600px, cover !important;
+  background-repeat: no-repeat, repeat, no-repeat !important;
 }
 
 #top_wrap {
-  background: linear-gradient(90deg, #1b3b7c 0%, #244c99 50%, #1b3b7c 100%) !important;
+  background: transparent !important;
 }
 
 #top_wrap .major_menu_area {
-  background: #3e63a4 !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+  background: transparent !important;
 }
 
 #top_wrap a,
@@ -48,25 +49,21 @@ body.theme01 {
   display: none !important;
 }
 
-/* Prevent second row of quicklinks from peeking at bottom */
-.quick_wrap,
-.quick_box,
-#quicklinkLayer,
-#quicklinkLayer .quick_list,
-#quicklinkLayer ul {
+/* Clip quick-links bar cleanly and hide any duplicate labels */
+#quick_menu_area,
+#quick_menu_area .bx-wrapper,
+#quick_menu_area .bx-viewport {
+  height: 64px !important;
   overflow: hidden !important;
 }
 
-#quicklinkLayer ul {
-  height: 66px !important;
-}
-
-#quicklinkLayer ul li {
-  height: 66px !important;
+#quick_menu_area ul li {
+  height: 64px !important;
   overflow: hidden !important;
 }
 
-#quicklinkLayer ul li:nth-child(n+8) {
+#quick_menu_area ul li > a ~ a,
+#quick_menu_area ul li > span ~ span {
   display: none !important;
 }
 
