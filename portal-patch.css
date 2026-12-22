@@ -1,0 +1,61 @@
+/* Visual patches for static hosting of the original Gachon Portal */
+body.theme01 {
+  background-color: #cde0f5 !important;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'%3E%3Cpolygon points='0,0 180,0 90,140' fill='%23ffffff' fill-opacity='0.28'/%3E%3Cpolygon points='180,0 380,0 260,170' fill='%23b5d1f0' fill-opacity='0.32'/%3E%3Cpolygon points='380,0 600,0 490,150' fill='%23ffffff' fill-opacity='0.22'/%3E%3Cpolygon points='0,140 90,140 40,320' fill='%23b8d4f2' fill-opacity='0.25'/%3E%3Cpolygon points='90,140 260,170 180,340' fill='%23ffffff' fill-opacity='0.3'/%3E%3Cpolygon points='260,170 490,150 370,360' fill='%23a9c8ec' fill-opacity='0.22'/%3E%3Cpolygon points='490,150 600,150 560,350' fill='%23ffffff' fill-opacity='0.25'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #b8d3ef 0%, #d9e9f8 50%, #ebf3fc 100%) !important;
+  background-size: 900px 600px, cover !important;
+}
+
+#top_wrap {
+  background: linear-gradient(90deg, #1b3b7c 0%, #244c99 50%, #1b3b7c 100%) !important;
+}
+
+#top_wrap .top_menu,
+#top_wrap .gnb_menu,
+.gnb_box {
+  background: #3e63a4 !important;
+}
+
+#top_wrap a,
+#top_wrap span,
+#top_wrap li {
+  color: #fff !important;
+}
+
+#top_wrap .btn_time,
+#top_wrap .btn_time * {
+  color: #fff !important;
+}
+
+/* 4-petal Gachon title bullet icon */
+.chart_box.c02 h2,
+.board_area .board_box h2,
+.lecture_area h2 .tit,
+.grid-stack-item-content .portlet_tit h2,
+.tit_box h2 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Cpath d='M11 3c-3 0-6 2-7 5h6c1-2 2-3 4-3V3h-3z' fill='%23f5a623'/%3E%3Cpath d='M13 11V4c3 0 6 2 7 5h-5c-1 1-1 2-2 2z' fill='%2300b5e2'/%3E%3Cpath d='M13 13h7c0 3-2 6-5 7v-5c-1-1-2-1-2-2z' fill='%238cc63f'/%3E%3Cpath d='M11 13v7c-3 0-6-2-7-5h5c1-1 1-2 2-2z' fill='%231b3b7c'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: 0 center !important;
+  padding-left: 22px !important;
+}
+
+/* Fix floatThead misaligned table headers */
+.floatThead-wrapper .table-thead {
+  width: 100% !important;
+  position: relative !important;
+}
+
+.floatThead-wrapper .table-thead table {
+  width: 100% !important;
+}
+
+.floatThead-wrapper .board_area2 > table.float_thead_self thead {
+  display: none !important;
+}
+
+.quick_wrap,
+.quick_box,
+#quicklinkLayer {
+  overflow: hidden !important;
+}

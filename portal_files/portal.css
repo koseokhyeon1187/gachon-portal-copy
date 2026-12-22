@@ -1,0 +1,40 @@
+@CHARSET "UTF-8";
+/* @import url(https://fonts.googleapis.com/earlyaccess/notosanskr.css); */
+@import url(/eXPortal/gc/css/notosanskr.css);
+
+/* CSS Document */
+
+/* ------------------------------------------------------------
+ * Name      : portal.css
+ * Desc      : 가천대학교 포털시스템
+ * Created   : 2021/05/31 by YSK
+ * Updated   : 
+------------------------------------------------------------ */
+
+/* Portal Common */
+.notosanskr * {font-family: 'Noto Sans KR', sans-serif;}
+* {margin:0;padding:0}
+html,body{height:100%} 
+body{font-family: 'Noto Sans KR', sans-serif;font-size:12px;color:#333;-webkit-text-size-adjust:none;-webkit-tap-highlight-color:rgba(0, 0, 0, 0)} 
+body,p,h1,h2,h3,h4,h5,h6,menu,ul,ol,li,dl,dt,dd,table,th,td,form,fieldset,legend,input,textarea,button{margin:0;padding:0}
+div, p, span, li, table td{word-break:break-all}
+.ep_pg, .ep_pg_body, .ep_pg_main, .ep_pg_block, .ep_pg_grid, .ep_pg_play, .list, .item{margin:0;padding:0}
+.ep_pg{margin:auto 0px;text-align:left;width:auto}
+.ep_pg_block{position:static}
+.ep_pg .ep_pg_main{width:100%;float:right;margin-left:0}
+.ep_pg_main .ep_pg_block{float:none;width:auto}
+.ep_pg_play li.moving{background:#f6f6f6;border:1px solid #afb1b4}
+.ep_pg_play{margin-top:0px}
+ul.list{float:left;margin-top:0;zoom:1;margin-left:4px;margin-right:4px}
+
+.mod{position:relative;margin:0;padding-bottom:0;height:224px;background:#fff;border:1px solid #c3d2e6;border-radius:10px;overflow:hidden;/*margin-bottom:8px;*/box-sizing:border-box;}
+.mod div.portlet-body{overflow:hidden;zoom:1}
+.portlet-header{position:relative;margin:0;padding:0;font-size:100%;display:block;cursor:move;height:40px;border:1px solid #fff}
+.portlet-title{float:left;display:block;background: url("/eXPortal/gc/images/bul_tit.png")no-repeat 20px 16px;padding:12px 0 0 40px;font-size:17px;color:#333;vertical-align:middle;font-weight:400}
+.portlet-title span.point{color:#44a5b8}
+.portlet-title-text{height:20px;vertical-align:middle}
+.portlet-icon{position:absolute;right:0;top:0;z-index:10}
+.portlet-icon a{cursor:pointer} /* 추가 : 더보기, 삭제 */
+.portlet-body{padding:10px 19px 15px}
+#nav{margin:0px;padding:0px}
+

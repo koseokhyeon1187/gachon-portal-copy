@@ -1,0 +1,322 @@
+@CHARSET "UTF-8";
+/* Portal sns */
+
+.ep-content-out-fixed {
+  table-layout:fixed;
+}
+
+/* 카카오스토리 */
+.kakao-logo-background {
+  background-color:#eb624b;
+}
+
+.kakao-logo {
+  margin-left:20px; 
+  border:0px;
+  padding:0px;
+}
+
+.kakao-user-profile {
+  padding:0px; 
+  margin:0px;
+  background-repeat:no-repeat;
+  background-size:100%;
+}
+
+.kakao-write-story-btn {
+  text-align: right;
+  padding-right : 10px;
+}
+
+.kakao-write-story-btn button{
+  margin-top:5px; 
+  margin-right:10px;
+}
+
+.kakao-user-img {
+  font-weight:bold; 
+  color:#fff
+}
+
+.kakao-user-img img{
+  height:100px; 
+  width:100px; 
+  padding-left:10px; 
+  padding-top:10px;
+}
+
+.kakao-user-btn {
+  padding-top: 70px; 
+  padding-right:10px;
+}
+
+.kakao-user-btn ul li{
+  background-color:#f7f7f7; 
+  width:80px;
+}
+
+.kakao-user-btn ul li a {
+  border:0px;
+}
+
+.kakao-user-btn ul li label {
+  font-weight:bold; 
+  vertical-align:10px;
+}
+
+.kakao-story-list {
+  overflow-y:auto; 
+  height:400px; 
+  background-color:#eaeaea
+}
+
+.kakao-story-form {
+  padding:20px; 
+  border:1px solid #cecece; 
+  margin:20px; 
+  background-color:#fff
+}
+
+.kakao-story-content {
+  width:100%; 
+  text-align:center; 
+  padding-top: 20px; 
+  margin-top:20px; 
+  cursor:pointer;
+}
+
+.kaakao-like-user-img {
+  width:50px; 
+  height:50px; 
+  padding:10px;
+}
+
+.kaakao-like-default-img {
+  width:50px; 
+  height:50px; 
+  padding:10px;
+}
+
+.kaakao-like-img {
+  width:30px; 
+  height:30px; 
+  margin-left:-25px;
+}
+
+.kakao-story-comment {
+  border-bottom-color:#cecece; 
+  border-bottom-style:solid; 
+  border-bottom-width:1px;
+}
+
+/* 카카오스토리 */
+
+/* 트위터 */
+.twitter-logo-background {
+  background-color:#FFF
+}
+
+.twitter-logo {
+  margin:0px;
+  padding:0px;
+  border:0px;
+  padding-left:30px;
+  height:30px;
+}
+
+.twitter-user-background {
+  padding:0px; 
+  margin:0px;
+  background-repeat:no-repeat;
+  background-size:100% 100%;
+  overflow-y:auto; 
+  height:400px; 
+}
+
+.twitter-user-header-background {
+  background-color:#fff; 
+}
+
+.twitter-user-image {
+  background-repeat:no-repeat;
+  background-size:100% 100%;
+  height:80px;
+  width:80px;
+  margin-left:30px;
+  border:2px solid #fff;
+  float:left;
+}
+
+.twitter-user-info {
+  font-weight:bold;
+  width:100%;
+  margin-top:20px;
+}
+
+.twitter-tweets-count {
+  clear:both;
+  font-weight:bold;
+  width:100%;
+  text-align:center;
+  margin-left:30px;
+}
+
+.twitter-tweet-write-btn {
+  width:100px; 
+  height:30px; 
+  border:0px;
+}
+
+.tweet-contents-area {
+  padding:20px; 
+  border:1px solid #cecece; 
+  margin:20px; 
+  background-color:#fff
+}
+
+.tweet-replay-content {
+  width:90%;
+  padding-bottom:10px;
+  padding-right:0px; 
+  padding-left:10px;
+}
+
+.tweet-replay-content-btn {
+  width:100px; 
+  text-align:right; 
+  vertical-align:bottom; 
+  padding-right:10px; 
+  padding-bottom:10px;
+}
+
+.tweet-head-btns ul li {
+  float: left;
+  padding-left: 3px;
+  list-style-type: none;
+}
+
+.tweet-head-btns ul li:last-child {
+  float:right;
+  margin-right:35px;
+}
+
+/* 페이스북 */
+.facebook-logo-background {
+  background-color:#FFF
+}
+
+.facebook-logo {
+  margin:0px;
+  padding:0px;
+  border:0px;
+  margin-left:30px;
+  height:30px;
+}
+
+.facebook-content-background {
+  background-color:#eaeaea;
+  overflow-y:auto;
+  height:400px;
+}
+
+.facebook-disconnect-btn {
+  margin-top:5px;
+}
+
+.facebook-user-img {
+  font-weight:bold; 
+  cursor:pointer;
+  margin-left:30px;
+}
+
+.facebook-user-img img {
+  height:100px; 
+  width:100px;
+}
+
+.facebook-write-post-btn {
+  width:55px;
+  border:0px; 
+}
+
+.facebook-post-form {
+  padding:20px; 
+  border:1px solid #cecece; 
+  margin:20px; 
+  background-color:#fff;
+}
+
+.facebook-contents {
+  width:100%; 
+  word-break:break-all;
+}
+
+.facebook-commnet-form {
+  border-bottom-color:#cecece; 
+  border-bottom-style:solid; 
+  border-bottom-width:1px;
+}
+
+.facebook-commnet-user {
+  padding-right:5px; 
+  font-weight:bold;
+}
+
+.facebook-comment-btn {
+  padding-top:10px; 
+  text-align:center; 
+  padding-bottom:10px; 
+  display:none;
+}
+
+.facebook-comment-write {
+  background-color:#f6f7f8; 
+  margin-top:0px;
+}
+
+.facebook-comment-write-img {
+  padding-bottom: 10px; 
+  padding-left:10px;
+}
+
+.facebook-comment-write-box {
+  vertical-align: middle; 
+  padding-bottom: 10px; 
+  padding-right:0px; 
+  padding-left:0px;
+}
+
+.facebook-comment-write-btn {
+  vertical-align: middle; 
+  padding-right:10px;
+}
+
+.facebook-no-content {
+  text-align:center; 
+  padding-top:20px; 
+  font-weight:bold;
+}
+
+.facebook-head-btns ul li {
+  float: left;
+  padding-left: 3px;
+  list-style-type: none;
+}
+
+.facebook-head-btns ul li:first-child {
+  margin-left:25px;
+  font-weight:bold;
+}
+.facebook-head-btns ul li:last-child {
+  float:right;
+  margin-right:10px;
+}
+
+/* 목록형 테이블 */
+.ep-stl-tbllist td {
+  word-break:break-all;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+

@@ -60,16 +60,16 @@ button, input, select {
    1. PORTAL SYSTEM (index.html)
    ========================================================= */
 body.portal-body {
-  background-color: #d6e6f6;
+  background-color: #cde0f5;
   background-image:
-    radial-gradient(circle at 12% 28%, rgba(255, 255, 255, 0.55) 0%, transparent 40%),
-    radial-gradient(circle at 88% 22%, rgba(180, 210, 245, 0.65) 0%, transparent 42%),
-    linear-gradient(180deg, #bfd8f2 0%, #dceaf7 42%, #e9f2fb 100%);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'%3E%3Cpolygon points='0,0 180,0 90,140' fill='%23ffffff' fill-opacity='0.28'/%3E%3Cpolygon points='180,0 380,0 260,170' fill='%23b5d1f0' fill-opacity='0.32'/%3E%3Cpolygon points='380,0 600,0 490,150' fill='%23ffffff' fill-opacity='0.22'/%3E%3Cpolygon points='0,140 90,140 40,320' fill='%23b8d4f2' fill-opacity='0.25'/%3E%3Cpolygon points='90,140 260,170 180,340' fill='%23ffffff' fill-opacity='0.3'/%3E%3Cpolygon points='260,170 490,150 370,360' fill='%23a9c8ec' fill-opacity='0.22'/%3E%3Cpolygon points='490,150 600,150 560,350' fill='%23ffffff' fill-opacity='0.25'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #b8d3ef 0%, #d9e9f8 50%, #ebf3fc 100%);
+  background-size: 900px 600px, cover;
   min-height: 100vh;
 }
 
 .portal-header {
-  background: linear-gradient(90deg, #183775 0%, #224792 50%, #183775 100%);
+  background: linear-gradient(90deg, #1b3b7c 0%, #244c99 50%, #1b3b7c 100%);
   color: #fff;
   height: 58px;
 }
@@ -95,13 +95,12 @@ body.portal-body {
   flex-shrink: 0;
 }
 
-.portal-logo-img {
+.portal-logo-mark {
+  width: 34px;
   height: 30px;
-  width: auto;
-  object-fit: contain;
-  background: #fff;
-  border-radius: 6px;
-  padding: 3px 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .portal-logo-text {
@@ -111,15 +110,15 @@ body.portal-body {
 }
 
 .portal-logo-title {
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.5px;
 }
 
 .portal-logo-sub {
   font-size: 9.5px;
-  letter-spacing: 1.2px;
-  opacity: 0.85;
+  letter-spacing: 1.4px;
+  opacity: 0.9;
 }
 
 .portal-header-right {
@@ -402,6 +401,7 @@ body.portal-body {
   width: 148px;
   height: 148px;
   flex-shrink: 0;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.14));
 }
 
 .donut-center {
