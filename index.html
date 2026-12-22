@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>가천대 포털시스템</title>
+  <meta name="description" content="가천대학교 포털시스템 (PORTAL SYSTEM) 대시보드" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%231c3f84'/><text x='16' y='22' font-size='18' font-weight='bold' font-style='italic' fill='white' text-anchor='middle'>G</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="portal-body">
+  <!-- Top Header -->
+  <header class="portal-header">
+    <div class="portal-container portal-header-inner">
+      <a href="index.html" class="portal-logo">
+        <div class="g-mark">G</div>
+        <div class="portal-logo-text">
+          <span class="portal-logo-title">가천포털시스템</span>
+          <span class="portal-logo-sub">PORTAL SYSTEM</span>
+        </div>
+      </a>
+
+      <div class="portal-header-right">
+        <div class="session-box">
+          <span id="portal-timer">00:29:53</span>
+          <button type="button" class="btn-extend" id="portal-extend-btn">연장</button>
+        </div>
+        <span class="header-divider"></span>
+        <button type="button" class="header-link" id="portlet-settings-btn">포틀릿 설정</button>
+        <span class="header-divider"></span>
+        <button type="button" class="header-link" id="portal-logout-btn">로그아웃</button>
+        <div class="user-badge" title="학생 계정">
+          <span>👤</span>
+          <span>학생</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Navigation -->
+  <nav class="portal-nav" aria-label="주 메뉴">
+    <div class="portal-container">
+      <ul class="portal-nav-list">
+        <li class="portal-nav-item"><a href="index.html" class="portal-nav-link active">홈페이지</a></li>
+        <li class="portal-nav-item"><a href="info.html" class="portal-nav-link">학사행정시스템</a></li>
+        <li class="portal-nav-item"><a href="#mail" class="portal-nav-link" data-nav-toast="클라우드 메일">클라우드 메일</a></li>
+        <li class="portal-nav-item"><a href="#naite" class="portal-nav-link" data-nav-toast="나이테시스템">나이테시스템</a></li>
+        <li class="portal-nav-item"><a href="#library" class="portal-nav-link" data-nav-toast="중앙도서관">중앙도서관</a></li>
+        <li class="portal-nav-item"><a href="#cyber" class="portal-nav-link" data-nav-toast="사이버캠퍼스">사이버캠퍼스</a></li>
+        <li class="portal-nav-item"><a href="#attendance" class="portal-nav-link" data-nav-toast="출결관리">출결관리</a></li>
+        <li class="portal-nav-item"><a href="#note" class="portal-nav-link" data-nav-toast="연구노트">연구노트</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Main Body -->
+  <main class="portal-main">
+    <div class="portal-container">
+      <!-- Alert Ticker -->
+      <div class="alert-ticker">
+        <div class="alert-ticker-left">
+          <span class="alert-label">알리미</span>
+          <span class="alert-sep">|</span>
+          <span id="alert-ticker-text">오늘의 일정이 없습니다.</span>
+        </div>
+        <button type="button" class="alert-pause-btn" id="alert-pause-btn" title="일시정지">||</button>
+      </div>
+
+      <!-- Top 3-Column Hero Card -->
+      <section class="hero-card" aria-label="주요 요약 정보">
+        <!-- Column 1: 학점취득현황 -->
+        <div class="hero-col">
+          <div class="section-header">
+            <h2 class="section-title">
+              <span class="g-dot-icon"><span></span><span></span><span></span><span></span></span>
+              학점취득현황
+            </h2>
+            <div class="credit-controls">
+              <div class="icon-toggle-group">
+                <button type="button" class="icon-toggle-btn active" id="credit-chart-btn" title="차트 보기">◔</button>
+                <button type="button" class="icon-toggle-btn" id="credit-list-btn" title="표 보기">☰</button>
+              </div>
+              <button type="button" class="webmail-pill" id="webmail-btn">
+                <span>✉ 웹메일</span>
+                <span class="webmail-count">6건</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="credit-body" id="credit-chart-view">
+            <p class="credit-note">
+              ※졸업이수 기준 및 자세한 내용은 졸업상세정보를 참고하여 주시기 바랍니다.
+            </p>
+            <div class="donut-wrap">
+              <svg viewBox="0 0 160 160" width="150" height="150" aria-label="학점취득현황 도넛 차트">
+                <!-- Outer Ring (취득 114 / 미취득 6 / 총 120 기준 시각화) -->
+                <circle cx="80" cy="80" r="62" fill="none" stroke="#f0d9dd" stroke-width="14" />
+                <circle cx="80" cy="80" r="62" fill="none" stroke="#6f9ad3" stroke-width="14"
+                        stroke-dasharray="285 105" stroke-dashoffset="95" transform="rotate(-90 80 80)" />
+                <!-- Inner Ring (이수구분 비율) -->
+                <circle cx="80" cy="80" r="46" fill="none" stroke="#e67e22" stroke-width="14"
+                        stroke-dasharray="60 229" stroke-dashoffset="0" transform="rotate(-90 80 80)" />
+                <circle cx="80" cy="80" r="46" fill="none" stroke="#1f3b70" stroke-width="14"
+                        stroke-dasharray="35 254" stroke-dashoffset="-60" transform="rotate(-90 80 80)" />
+                <circle cx="80" cy="80" r="46" fill="none" stroke="#5b9bd5" stroke-width="14"
+                        stroke-dasharray="45 244" stroke-dashoffset="-95" transform="rotate(-90 80 80)" />
+                <circle cx="80" cy="80" r="46" fill="none" stroke="#d9534f" stroke-width="14"
+                        stroke-dasharray="95 194" stroke-dashoffset="-140" transform="rotate(-90 80 80)" />
+                <circle cx="80" cy="80" r="46" fill="none" stroke="#45b6b0" stroke-width="14"
+                        stroke-dasharray="54 235" stroke-dashoffset="-235" transform="rotate(-90 80 80)" />
+                <!-- Labels on rings -->
+                <text x="67" y="37" font-size="9" fill="#fff" font-weight="700" text-anchor="middle">15</text>
+                <text x="95" y="39" font-size="9" fill="#fff" font-weight="700" text-anchor="middle">13</text>
+                <text x="116" y="57" font-size="9" fill="#fff" font-weight="700" text-anchor="middle">9</text>
+                <text x="133" y="56" font-size="9" fill="#222" font-weight="700" text-anchor="middle">6</text>
+                <text x="95" y="128" font-size="9" fill="#fff" font-weight="700" text-anchor="middle">51</text>
+                <text x="34" y="83" font-size="9" fill="#fff" font-weight="700" text-anchor="middle">24</text>
+                <text x="24" y="112" font-size="9" fill="#222" font-weight="700" text-anchor="middle">114</text>
+              </svg>
+              <div class="donut-center">
+                <span class="donut-center-num">120</span>
+                <span class="donut-center-label">졸업기준<br />학점</span>
+              </div>
+            </div>
+            <ul class="credit-legend">
+              <li><span class="legend-swatch" style="background:#e67e22;"></span>전공선택</li>
+              <li><span class="legend-swatch" style="background:#d9534f;"></span>전공필수</li>
+              <li><span class="legend-swatch" style="background:#5b9bd5;"></span>교양선택</li>
+              <li><span class="legend-swatch" style="background:#45b6b0;"></span>교양필수</li>
+              <li><span class="legend-swatch" style="background:#1f3b70;"></span>교양계열</li>
+              <li><span class="legend-swatch" style="background:#6f9ad3;"></span>취득</li>
+              <li><span class="legend-swatch" style="background:#f0d9dd;"></span>미취득</li>
+            </ul>
+          </div>
+
+          <table class="credit-table-view" id="credit-table-view">
+            <thead>
+              <tr><th>이수구분</th><th>취득</th><th>기준</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>전공필수</td><td>51</td><td>51</td></tr>
+              <tr><td>전공선택</td><td>15</td><td>18</td></tr>
+              <tr><td>교양필수</td><td>13</td><td>13</td></tr>
+              <tr><td>교양선택/계열</td><td>35</td><td>38</td></tr>
+              <tr><td><strong>합계</strong></td><td><strong>114</strong></td><td><strong>120</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Column 2: 공지사항 -->
+        <div class="hero-col">
+          <div class="section-header">
+            <h2 class="section-title">
+              <span class="g-dot-icon"><span></span><span></span><span></span><span></span></span>
+              공지사항
+            </h2>
+            <button type="button" class="plus-btn" title="공지사항 더보기">+</button>
+          </div>
+          <div class="notice-tabs" id="notice-tabs">
+            <button type="button" class="notice-tab active" data-cat="일반">일반</button>
+            <button type="button" class="notice-tab" data-cat="뉴스">뉴스</button>
+            <button type="button" class="notice-tab" data-cat="학사">학사</button>
+            <button type="button" class="notice-tab" data-cat="장학">장학</button>
+            <button type="button" class="notice-tab" data-cat="학생">학생</button>
+            <button type="button" class="notice-tab" data-cat="취업">취업</button>
+            <button type="button" class="notice-tab" data-cat="채용">채용</button>
+          </div>
+          <ul class="bullet-list" id="notice-list"></ul>
+        </div>
+
+        <!-- Column 3: 학사일정 -->
+        <div class="hero-col">
+          <div class="section-header">
+            <h2 class="section-title">
+              <span class="g-dot-icon"><span></span><span></span><span></span><span></span></span>
+              학사일정
+            </h2>
+            <div class="schedule-nav">
+              <button type="button" class="schedule-arrow" id="sched-prev-btn">‹</button>
+              <span id="sched-month-label">2026.12</span>
+              <button type="button" class="schedule-arrow" id="sched-next-btn">›</button>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div class="schedule-dots">
+                <span class="schedule-dot active"></span>
+                <span class="schedule-dot"></span>
+              </div>
+              <button type="button" class="plus-btn" title="학사일정 더보기">+</button>
+            </div>
+          </div>
+          <ul class="bullet-list" id="schedule-list"></ul>
+        </div>
+      </section>
+
+      <!-- Quick Links Bar -->
+      <section class="quick-links-bar" aria-label="바로가기 메뉴">
+        <button type="button" class="quick-all-btn" id="quick-all-btn">
+          <span style="font-size:18px;">⊞</span>
+          <span>전체보기</span>
+        </button>
+        <div class="quick-items">
+          <a href="#cert" class="quick-item" data-nav-toast="제증명"><span class="quick-icon-circle">🎖</span><span>제증명</span></a>
+          <a href="#job" class="quick-item" data-nav-toast="대학일자리플러스센터"><span class="quick-icon-circle">🎓</span><span>대학일자리<br />플러스센터</span></a>
+          <a href="#wind" class="quick-item" data-nav-toast="WIND시스템"><span class="quick-icon-circle">☁</span><span>WIND시스템</span></a>
+          <a href="#intern" class="quick-item" data-nav-toast="현장실습"><span class="quick-icon-circle">🏛</span><span>현장실습</span></a>
+          <a href="#tuition" class="quick-item" data-nav-toast="등록금"><span class="quick-icon-circle">💳</span><span>등록금</span></a>
+          <a href="#tax" class="quick-item" data-nav-toast="연말정산"><span class="quick-icon-circle">🪙</span><span>연말<br />정산</span></a>
+          <a href="#remote" class="quick-item" data-nav-toast="원격지원"><span class="quick-icon-circle">🖥</span><span>원격지원</span></a>
+        </div>
+      </section>
+
+      <!-- Lower Portlet Grid -->
+      <section class="portlet-grid" aria-label="개인화 포틀릿">
+        <!-- Portlet 1: 졸업이수기준취득현황(학부) -->
+        <article class="portlet-card" data-portlet="grad">
+          <div class="portlet-header">
+            <h3 class="section-title">
+              <span class="g-dot-icon"><span></span><span></span><span></span><span></span></span>
+              졸업이수기준취득현황(학부)
+            </h3>
+            <div class="portlet-actions">
+              <a href="info.html" class="portlet-btn" title="상세보기">↗</a>
+              <button type="button" class="portlet-btn portlet-close" title="닫기">✕</button>
+            </div>
+          </div>
+          <div class="portlet-sub">컴퓨터공학부(컴퓨터공학전공)</div>
+          <table class="portal-table">
+            <thead>
+              <tr><th>이수구분</th><th>이수기준</th><th>취득학점</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>교양필수(기초)</td><td>13</td><td>13</td></tr>
+              <tr><td>인간과예술(융합)</td><td>-</td><td>5</td></tr>
+              <tr><td>사회와역사(융합)</td><td>-</td><td>2</td></tr>
+              <tr><td>과학과정보통신(융합)</td><td>-</td><td>2</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <!-- Portlet 2: 나의교육과정 -->
+        <article class="portlet-card" data-portlet="curriculum">
+          <div class="portlet-header">
+            <h3 class="section-title">
+              <span class="g-dot-icon"><span></span><span></span><span></span><span></span></span>
+              나의교육과정
+            </h3>
+            <div class="portlet-actions">
+              <button type="button" class="portlet-btn portlet-close" title="닫기">✕</button>
+            </div>
+          </div>
+          <div class="grade-tabs" id="curriculum-tabs">
+            <button type="button" class="grade-tab active" data-grade="1">1학년</button>
+            <button type="button" class="grade-tab" data-grade="2">2학년</button>
+            <button type="button" class="grade-tab" data-grade="3">3학년</button>
+            <button type="button" class="grade-tab" data-grade="4">4학년</button>
+            <button type="button" class="grade-tab" data-grade="all">전체</button>
+          </div>
+          <table class="portal-table">
+            <thead>
+              <tr><th>학기</th><th>이수구분</th><th>교과목코드</th><th>교과목명</th><th>학점</th></tr>
+            </thead>
+            <tbody id="curriculum-tbody">
+              <tr><td colspan="5" style="padding:26px 8px; color:#666;">등록된 데이터가 없습니다.</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <!-- Portlet 3: 구글캘린더 -->
+        <article class="portlet-card" data-portlet="gcal">
+          <div class="portlet-header">
+            <h3 class="section-title">
+              <span class="g-dot-icon"><span></span><span></span><span></span><span></span></span>
+              구글캘린더
+            </h3>
+            <div class="portlet-actions">
+              <button type="button" class="portlet-btn" title="새 창">↗</button>
+              <button type="button" class="portlet-btn portlet-close" title="닫기">✕</button>
+            </div>
+          </div>
+          <div class="calendar-date-nav">
+            <button type="button" class="schedule-arrow" id="gcal-prev">‹</button>
+            <span id="gcal-date">2026.12.22(화) 📅</span>
+            <button type="button" class="schedule-arrow" id="gcal-next">›</button>
+          </div>
+          <div class="empty-state-box">조회된 일정이 없습니다.</div>
+        </article>
+
+        <!-- Portlet 4: 강의시간표(학생) -->
+        <article class="portlet-card" data-portlet="timetable">
+          <div class="portlet-header">
+            <h3 class="section-title">
+              <span class="g-dot-icon"><span></span><span></span><span></span><span></span></span>
+              강의시간표(학생)
+            </h3>
+            <div class="portlet-actions">
+              <a href="info.html" class="portlet-btn" title="상세보기">↗</a>
+              <button type="button" class="portlet-btn portlet-close" title="닫기">✕</button>
+            </div>
+          </div>
+          <div class="calendar-date-nav" style="margin-top:0;">
+            <span>2026.12.22(화) 📅</span>
+          </div>
+          <div class="empty-state-box">오늘 예정된 강의가 없습니다.</div>
+        </article>
+
+        <!-- Portlet 5: 출결현황(학생) -->
+        <article class="portlet-card" data-portlet="attendance">
+          <div class="portlet-header">
+            <h3 class="section-title">
+              <span class="g-dot-icon"><span></span><span></span><span></span><span></span></span>
+              출결현황(학생)
+            </h3>
+            <div class="portlet-actions">
+              <a href="info.html" class="portlet-btn" title="상세보기">↗</a>
+              <button type="button" class="portlet-btn portlet-close" title="닫기">✕</button>
+            </div>
+          </div>
+          <div class="portlet-sub" style="text-align:center;">2026학년도 2학기</div>
+          <div class="empty-state-box">조회된 출결 내역이 없습니다.</div>
+        </article>
+
+        <!-- Portlet 6: 중앙도서관 신착도서 -->
+        <article class="portlet-card" data-portlet="books">
+          <div class="portlet-header">
+            <h3 class="section-title">
+              <span class="g-dot-icon"><span></span><span></span><span></span><span></span></span>
+              중앙도서관 신착도서
+            </h3>
+            <div class="portlet-actions">
+              <span class="toggle-switch" id="campus-toggle">
+                <span id="campus-label">글로벌</span>
+                <span class="toggle-knob"></span>
+              </span>
+              <button type="button" class="portlet-btn" title="새 창">↗</button>
+              <button type="button" class="portlet-btn portlet-close" title="닫기">✕</button>
+            </div>
+          </div>
+          <ul class="bullet-list" style="margin-top:8px;">
+            <li><a href="#book1" class="bullet-item-link"><span class="green-circle"></span>클린 아키텍처와 실전 소프트웨어 설계</a><span class="item-date">2026.12</span></li>
+            <li><a href="#book2" class="bullet-item-link"><span class="green-circle"></span>모던 웹 애플리케이션 아키텍처 입문</a><span class="item-date">2026.12</span></li>
+            <li><a href="#book3" class="bullet-item-link"><span class="green-circle"></span>대규모 분산 시스템의 이해와 구현</a><span class="item-date">2026.12</span></li>
+          </ul>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>가천대학교 학사행정시스템</title>
+  <meta name="description" content="가천대학교 학사행정시스템 - 학생정보수정 및 성적조회" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%231c3f84'/><text x='16' y='22' font-size='18' font-weight='bold' font-style='italic' fill='white' text-anchor='middle'>G</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="info-body">
+  <!-- Top Bar -->
+  <header class="info-topbar">
+    <div class="info-topbar-left">
+      <a href="index.html" class="info-logo" title="가천포털시스템으로 돌아가기">
+        <span class="info-logo-g">G</span>
+        <div class="info-logo-name">
+          <span class="info-logo-kr">가천대학교</span>
+          <span class="info-logo-en">Gachon University</span>
+        </div>
+      </a>
+      <div class="info-sys-tabs">
+        <button type="button" class="info-sys-tab active">학부학사</button>
+        <button type="button" class="info-sys-tab">부속기관</button>
+      </div>
+    </div>
+
+    <div class="info-topbar-right">
+      <div class="info-meta-col">
+        <span style="color:#2b579a; font-weight:600;">최종접속기록</span>
+        <span>👤 컴퓨터공학부(컴퓨터공학전공) 고석현</span>
+      </div>
+      <div class="info-meta-col">
+        <span>🖥 [IP] 175.125.160.136</span>
+        <div class="info-session-row">
+          <span>🔒 세션 타임 : <strong id="info-timer">29분 39초</strong></span>
+          <button type="button" class="btn-info-extend" id="info-extend-btn">🕒 시간연장</button>
+        </div>
+      </div>
+      <button type="button" class="btn-info-logout" id="info-logout-btn">
+        <span style="font-size:16px;">⏻</span>
+        <span>로그아웃</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="info-workspace">
+    <!-- Left Sidebar -->
+    <aside class="info-sidebar" aria-label="학사행정 메뉴">
+      <div class="sidebar-search-bar">
+        <input type="text" class="sidebar-search-input" id="menu-search-input" placeholder="메뉴명을 입력하세요." />
+        <button type="button" class="sidebar-mode-btn" style="background:#b03a2e;" title="전체 메뉴">☰</button>
+        <button type="button" class="sidebar-mode-btn" style="background:#d68910;" title="그리드 보기">⊞</button>
+        <button type="button" class="sidebar-mode-btn" style="background:#7d9b38;" title="즐겨찾기">🔖</button>
+      </div>
+      <div class="sidebar-menu-title">MENU</div>
+      <ul class="sidebar-menu-list" id="sidebar-menu-list">
+        <li>
+          <button type="button" class="menu-group-btn" data-group="hakjuk"><span>›</span> 학적관리</button>
+          <ul class="menu-sub-list" data-group-list="hakjuk">
+            <li class="menu-leaf-item" data-open-tab="student-info">• 학생정보수정</li>
+            <li class="menu-leaf-item">• 휴학/복학 신청</li>
+            <li class="menu-leaf-item">• 학적변동 이력조회</li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="menu-group-btn" data-group="reg"><span>›</span> 등록관리</button>
+          <ul class="menu-sub-list" data-group-list="reg">
+            <li class="menu-leaf-item">• 등록금 고지서 출력</li>
+            <li class="menu-leaf-item">• 등록내역 조회</li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="menu-group-btn" data-group="scholar"><span>›</span> 장학관리</button>
+          <ul class="menu-sub-list" data-group-list="scholar">
+            <li class="menu-leaf-item">• 장학금 수혜내역 조회</li>
+            <li class="menu-leaf-item">• 교내장학금 신청</li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="menu-group-btn" data-group="class"><span>›</span> 수업관리(CLASS-)</button>
+          <ul class="menu-sub-list" data-group-list="class">
+            <li class="menu-leaf-item">• 개인시간표 조회</li>
+            <li class="menu-leaf-item">• 강의계획서 조회</li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="menu-group-btn" data-group="grade"><span>⌄</span> 성적관리(GRADE-)</button>
+          <ul class="menu-sub-list open" data-group-list="grade">
+            <li class="menu-sub-item">📁 수업만족도(NEW)</li>
+            <li class="menu-sub-item active-parent">📂 성적조회</li>
+            <ul class="menu-leaf-list">
+              <li class="menu-leaf-item" data-open-tab="current-grade">• 현재학기 성적조회</li>
+              <li class="menu-leaf-item" data-open-tab="public-grade">• 공시성적조회</li>
+              <li class="menu-leaf-item" data-open-tab="all-grade">• 전체성적조회</li>
+              <li class="menu-leaf-item">• 편입생인정과목조회</li>
+              <li class="menu-leaf-item">• 이수구분정정 신청</li>
+            </ul>
+          </ul>
+        </li>
+        <li><button type="button" class="menu-group-btn" data-group="teach"><span>›</span> 교직관리</button></li>
+        <li><button type="button" class="menu-group-btn" data-group="service"><span>›</span> 학생서비스</button></li>
+        <li><button type="button" class="menu-group-btn" data-group="vote"><span>›</span> 투표관리</button></li>
+        <li><button type="button" class="menu-group-btn" data-group="dorm"><span>›</span> 생활관관리</button></li>
+        <li><button type="button" class="menu-group-btn" data-group="abeek"><span>›</span> 공학교육인증</button></li>
+      </ul>
+    </aside>
+
+    <!-- Main MDI Content -->
+    <main class="info-main">
+      <!-- MDI Tab Bar -->
+      <div class="mdi-tab-bar">
+        <div class="mdi-tabs" id="mdi-tabs">
+          <div class="mdi-tab active" data-tab="student-info">
+            <span>학생정보수정</span>
+            <span class="mdi-tab-close" data-close-tab="student-info">✕</span>
+          </div>
+          <div class="mdi-tab" data-tab="current-grade">
+            <span>현재학기 성적조회</span>
+            <span class="mdi-tab-close" data-close-tab="current-grade">✕</span>
+          </div>
+          <div class="mdi-tab" data-tab="public-grade">
+            <span>공시성적조회</span>
+            <span class="mdi-tab-close" data-close-tab="public-grade">✕</span>
+          </div>
+        </div>
+        <div class="mdi-tools">
+          <button type="button" class="mdi-tool-btn" title="즐겨찾기">🔖</button>
+          <button type="button" class="mdi-tool-btn" id="mdi-refresh-btn" title="새로고침">↻</button>
+          <button type="button" class="mdi-tool-btn" id="mdi-close-all-btn" title="모두 닫기">✕</button>
+        </div>
+      </div>
+
+      <!-- Screen 1: 학생정보수정 -->
+      <section class="info-screen active" id="screen-student-info">
+        <div class="breadcrumb-row">
+          <div class="breadcrumb-text">
+            <span style="color:#5b8ec9;">◉</span>
+            <span>학적관리 &gt; 학생화면</span>
+          </div>
+          <span class="status-msg" id="student-status-msg">조회되었습니다.</span>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-fields">
+            <div class="filter-group">
+              <label class="filter-label">소속분류<span class="req-star">*</span></label>
+              <input type="text" class="info-input" value="대학" readonly style="width:90px;" />
+            </div>
+            <div class="filter-group">
+              <label class="filter-label">학번/성명<span class="req-star">*</span></label>
+              <input type="text" class="info-input" value="202135907" readonly style="width:88px;" />
+              <button type="button" class="btn-icon-sq" title="학생 검색">🔍</button>
+              <input type="text" class="info-input" value="고석현" readonly style="width:95px;" />
+            </div>
+          </div>
+          <button type="button" class="btn-search" id="btn-student-search">🔍 조회</button>
+        </div>
+
+        <div class="sub-section-header">
+          <div class="sub-section-title"><span>◔</span> 학생정보수정</div>
+          <button type="button" class="btn-save" id="btn-student-save">저장</button>
+        </div>
+
+        <div class="student-card-grid">
+          <div class="student-photo-box">
+            <div class="photo-placeholder">
+              <span style="font-size:28px;">👤</span>
+              <span>증명사진</span>
+            </div>
+          </div>
+          <table class="info-kv-table">
+            <tbody>
+              <tr>
+                <th>성명</th>
+                <td><input type="text" value="고석현/ko seokhyeon" readonly /></td>
+                <th>생년월일(성별)</th>
+                <td><input type="text" value="2002/02/28 (남)" readonly /></td>
+                <th>입학일자</th>
+                <td><input type="text" value="2021/03/02" readonly /></td>
+              </tr>
+              <tr>
+                <th>소속대학</th>
+                <td><input type="text" value="IT융합대학" readonly /></td>
+                <th>학부/학과</th>
+                <td><input type="text" value="컴퓨터공학부(컴퓨터공학전공)" readonly /></td>
+                <th>전공</th>
+                <td><input type="text" value="컴퓨터공학부(컴퓨터공학전공)" readonly /></td>
+              </tr>
+              <tr>
+                <th>학년</th>
+                <td><input type="text" value="4 가진급학년 4 (글로벌시스템)" readonly /></td>
+                <th>이수학기</th>
+                <td><input type="text" value="7(0)/12(재학가능학기)" readonly /></td>
+                <th>잔여학기</th>
+                <td><input type="text" value="5  가이수학기 : 7" readonly /></td>
+              </tr>
+              <tr>
+                <th>가진급소속</th>
+                <td><input type="text" value="IT융합대학 컴퓨터공학부(컴퓨터공학전공)" readonly /></td>
+                <th>전적대인정학점</th>
+                <td><input type="text" value="0 학기초과여부 : N" readonly /></td>
+                <th>학적상태</th>
+                <td><input type="text" value="재학(2025/01/13), 지도교수 : 오상엽" readonly /></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="rep-dept-bar">
+          <div class="filter-group">
+            <span class="filter-label">대표소속 대학</span>
+            <input type="text" class="info-input" value="IT융합대학" readonly style="width:160px;" />
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">대표소속 학부/학과</span>
+            <input type="text" class="info-input" value="컴퓨터공학과" readonly style="width:160px;" />
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">대표소속 학과/전공</span>
+            <input type="text" class="info-input" value="컴퓨터공학과" readonly style="width:160px;" />
+          </div>
+        </div>
+
+        <div class="contact-grid-box">
+          <table class="info-kv-table">
+            <tbody>
+              <tr>
+                <th>거주지 우편번호</th>
+                <td style="display:flex; align-items:center; gap:2px;">
+                  <input type="text" id="zip-input" value="01191" readonly style="width:85px;" />
+                  <button type="button" class="btn-icon-sq" title="우편번호 검색">🔍</button>
+                  <button type="button" class="btn-icon-sq" style="background:#7a869a;" title="초기화">↻</button>
+                </td>
+                <th>주소</th>
+                <td colspan="3">
+                  <input type="text" class="editable" id="addr-input" value="서울특별시 강북구 솔샘로 159 115동 1101호 (미아동, 벽산라이브파크)" />
+                </td>
+              </tr>
+              <tr>
+                <th>자택 전화번호</th>
+                <td><input type="text" class="editable" value="02-984-5341" /></td>
+                <th>휴대전화</th>
+                <td><input type="text" class="editable" value="010-5199-5341" /></td>
+                <th>E-MAIL</th>
+                <td><input type="text" class="editable" value="koseokhyeon2@daum.net" /></td>
+              </tr>
+              <tr>
+                <th>보호자 전화번호</th>
+                <td><input type="text" class="editable" value="010-2325-5341" /></td>
+                <th>보호자 휴대전화</th>
+                <td><input type="text" class="editable" value="010-2879-5341" /></td>
+                <th>보호자 E-MAIL</th>
+                <td><input type="text" class="editable" value="" /></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="notice-text-blue">※ 이수학기 변경은 학기개강일에 적용이 됩니다.</p>
+        <div class="notice-text-red">
+          각종 서신 및 SMS는 기재된 주소와 연락처(핸드폰)로 발송됩니다.<br />
+          거주지 주소 및 연락처 변경사항이 있을 경우 필히 변경후 저장하기 바랍니다.<br />
+          (주소 수정 시 우편번호를 먼저 조회하시기 바랍니다.)<br />
+          특히 졸업예정자들은 각종 취업관련 안내를 기재된 연락처로 송신하오니<br />
+          오기로 인하여 전달받지 못하는 불이익이 없도록 각별히 유념하시기 바랍니다.
+        </div>
+      </section>
+
+      <!-- Screen 2: 현재학기 성적조회 -->
+      <section class="info-screen" id="screen-current-grade">
+        <div class="breadcrumb-row">
+          <div class="breadcrumb-text">
+            <span style="color:#5b8ec9;">◉</span>
+            <span>성적관리(GRADE-) &gt; 현재학기 성적조회</span>
+          </div>
+          <span class="status-msg">조회되었습니다.</span>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-fields">
+            <div class="filter-group">
+              <label class="filter-label">년도<span class="req-star">*</span></label>
+              <input type="text" class="info-input" value="2026" readonly style="width:70px;" />
+            </div>
+            <div class="filter-group">
+              <label class="filter-label">학기<span class="req-star">*</span></label>
+              <input type="text" class="info-input" value="2학기" readonly style="width:70px;" />
+            </div>
+            <div class="filter-group">
+              <label class="filter-label">학번/성명<span class="req-star">*</span></label>
+              <input type="text" class="info-input" value="202135907" readonly style="width:88px;" />
+              <button type="button" class="btn-icon-sq">🔍</button>
+              <input type="text" class="info-input" value="고석현" readonly style="width:95px;" />
+            </div>
+          </div>
+          <button type="button" class="btn-search">🔍 조회</button>
+        </div>
+
+        <div class="sub-section-header">
+          <div class="sub-section-title"><span>◔</span> 현재학기 성적조회</div>
+          <span style="color:#d93829; font-size:12px;">※ 수업만족도 조사 완료 후 성적 열람이 가능합니다.</span>
+        </div>
+
+        <table class="grade-data-table">
+          <thead>
+            <tr>
+              <th>교과목명</th><th>이수구분</th><th>학점</th><th>등급</th><th>평점</th><th>재수강</th><th>담당교수</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>컴퓨터네트워크</td><td>전공선택</td><td>3</td><td>A+</td><td>4.5</td><td>N</td><td>홍길동</td>
+            </tr>
+            <tr>
+              <td>소프트웨어공학</td><td>전공필수</td><td>3</td><td>A0</td><td>4.0</td><td>N</td><td>김가천</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Screen 3: 공시성적조회 -->
+      <section class="info-screen" id="screen-public-grade">
+        <div class="breadcrumb-row">
+          <div class="breadcrumb-text">
+            <span style="color:#5b8ec9;">◉</span>
+            <span>성적관리(GRADE-) &gt; 성적조회</span>
+          </div>
+          <span class="status-msg" id="grade-status-msg"></span>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-fields">
+            <div class="filter-group">
+              <label class="filter-label">년도<span class="req-star">*</span></label>
+              <input type="text" class="info-input" value="2026" readonly style="width:70px;" />
+            </div>
+            <div class="filter-group">
+              <label class="filter-label">학기<span class="req-star">*</span></label>
+              <input type="text" class="info-input" value="2학기" readonly style="width:70px;" />
+            </div>
+            <div class="filter-group">
+              <label class="filter-label">학번/성명<span class="req-star">*</span></label>
+              <input type="text" class="info-input" value="202135907" readonly style="width:88px;" />
+              <button type="button" class="btn-icon-sq">🔍</button>
+              <input type="text" class="info-input" value="고석현" readonly style="width:95px;" />
+            </div>
+          </div>
+          <button type="button" class="btn-search" id="btn-grade-search">🔍 조회</button>
+        </div>
+
+        <div class="student-card-grid">
+          <div class="student-photo-box">
+            <div class="photo-placeholder">
+              <span style="font-size:28px;">👤</span>
+              <span>NO IMAGE</span>
+            </div>
+          </div>
+          <table class="info-kv-table">
+            <tbody>
+              <tr>
+                <th>성명</th>
+                <td><input type="text" value="고석현/ko seokhyeon" readonly /></td>
+                <th>생년월일(성별)</th>
+                <td><input type="text" value="2002/02/28 (남)" readonly /></td>
+                <th>입학일자</th>
+                <td><input type="text" value="2021/03/02" readonly /></td>
+              </tr>
+              <tr>
+                <th>소속대학</th>
+                <td><input type="text" value="IT융합대학" readonly /></td>
+                <th>학부/학과</th>
+                <td><input type="text" value="컴퓨터공학부(컴퓨터공학전공)" readonly /></td>
+                <th>전공</th>
+                <td><input type="text" value="컴퓨터공학부(컴퓨터공학전공)" readonly /></td>
+              </tr>
+              <tr>
+                <th>학년</th>
+                <td><input type="text" value="4 가진급학년 4 (글로벌시스템)" readonly /></td>
+                <th>이수학기</th>
+                <td><input type="text" value="7(0)/12(재학가능학기)" readonly /></td>
+                <th>잔여학기</th>
+                <td><input type="text" value="5  가이수학기 : 7" readonly /></td>
+              </tr>
+              <tr>
+                <th>가진급소속</th>
+                <td><input type="text" value="IT융합대학 컴퓨터공학부(컴퓨터공학전공)" readonly /></td>
+                <th>전적대인정학점</th>
+                <td><input type="text" value="0 학기초과여부 : N" readonly /></td>
+                <th>학적상태</th>
+                <td><input type="text" value="재학(2025/01/13), 지도교수 : 오상엽" readonly /></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sub-section-header" style="margin-top:12px;">
+          <div class="sub-section-title"><span>◔</span> 공시성적조회</div>
+          <span style="color:#d93829; font-size:12px;">※ 학부생 성적조회 프로그램입니다. 대학원생은 학사행정시스템 접속 후 확인 바랍니다.</span>
+        </div>
+
+        <table class="grade-data-table">
+          <thead>
+            <tr>
+              <th>교과목명</th>
+              <th>이수구분</th>
+              <th>학점</th>
+              <th>등급</th>
+              <th>평점</th>
+              <th>재수강</th>
+              <th>담당교수</th>
+              <th>교수 E_Mail</th>
+              <th>연락처</th>
+            </tr>
+          </thead>
+          <tbody id="public-grade-tbody"></tbody>
+        </table>
+        <div class="grade-empty-area" id="public-grade-empty"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
