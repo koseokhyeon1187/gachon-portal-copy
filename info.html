@@ -327,8 +327,8 @@
             <div class="filter-group">
               <label class="filter-label" for="current-sem-select">학기<span class="req-star">*</span></label>
               <select id="current-sem-select" class="info-select" style="width:80px;">
-                <option value="1학기" selected>1학기</option>
-                <option value="2학기">2학기</option>
+                <option value="1학기">1학기</option>
+                <option value="2학기" selected>2학기</option>
               </select>
             </div>
             <div class="filter-group">
@@ -342,8 +342,6 @@
             조회
           </button>
         </div>
-
-        <div class="grade-summary-bar" id="current-grade-summary"></div>
 
         <div class="sub-section-header">
           <div class="sub-section-title">현재학기 성적조회</div>
@@ -480,7 +478,7 @@
             <span style="color:#5b8ec9;">●</span>
             <span>성적관리(GRADE-) &gt; 전체성적조회</span>
           </div>
-          <span class="status-msg" id="all-grade-status">총 47과목 / 취득학점 114학점이 조회되었습니다.</span>
+          <span class="status-msg" id="all-grade-status">조회되었습니다.</span>
         </div>
 
         <div class="filter-bar">
@@ -524,14 +522,8 @@
               <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
               조회
             </button>
-            <button type="button" class="btn-save" id="btn-open-report">
-              <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px;"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-              전체 성적(이수구분별) 보고서
-            </button>
           </div>
         </div>
-
-        <div class="grade-summary-bar" id="all-grade-summary"></div>
 
         <div class="table-scroll-wrap">
           <table class="grade-data-table">
@@ -552,55 +544,6 @@
         </div>
       </section>
     </main>
-  </div>
-
-  <!-- Report Viewer Modal (전체 성적(이수구분별)) -->
-  <div class="report-modal-backdrop" id="report-modal">
-    <div class="report-viewer-shell">
-      <div class="report-toolbar">
-        <div class="report-toolbar-left">
-          <span>보고서 뷰어</span>
-          <span style="opacity:0.6;">|</span>
-          <span>1 / 1</span>
-          <span style="opacity:0.6;">|</span>
-          <span>100%</span>
-          <button type="button" class="report-tool-btn" onclick="window.print()">인쇄</button>
-        </div>
-        <button type="button" class="report-tool-btn" id="btn-close-report">✕ 닫기</button>
-      </div>
-      <div class="report-canvas">
-        <div class="report-paper">
-          <div class="report-paper-header">
-            <div style="width:120px;"></div>
-            <div class="report-paper-title">전 체 성 적 (이수구분별)</div>
-            <div class="report-paper-meta">
-              <div>Date : 2026.12.22</div>
-              <div>Page : 1 of 1</div>
-            </div>
-          </div>
-          <div class="report-student-line">
-            <span>학번 : <strong>202135907</strong></span>
-            <span>성명 : <strong>고석현</strong></span>
-            <span>학과 : <strong>컴퓨터공학부(컴퓨터공학전공)</strong></span>
-          </div>
-          <div class="report-columns">
-            <table class="report-table">
-              <thead>
-                <tr><th>연도</th><th>학기</th><th>교과목명</th><th>이수</th><th>학점</th><th>등급</th></tr>
-              </thead>
-              <tbody id="report-left-tbody"></tbody>
-            </table>
-            <table class="report-table">
-              <thead>
-                <tr><th>연도</th><th>학기</th><th>교과목명</th><th>이수</th><th>학점</th><th>등급</th></tr>
-              </thead>
-              <tbody id="report-right-tbody"></tbody>
-            </table>
-          </div>
-          <div class="report-paper-footer">가천대학교</div>
-        </div>
-      </div>
-    </div>
   </div>
 
   <script src="app.js"></script>

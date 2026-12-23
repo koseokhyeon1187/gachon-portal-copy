@@ -46,14 +46,14 @@ const COURSE_RECORDS = [
   { year: '2022', sem: '2학기', area: '[기초]사회봉사', name: '사회봉사', cat: '교필', credit: 0, grade: 'P', prof: '학생처', email: 'volunteer@gachon.ac.kr', phone: '031-750-5000' },
   // 전선 (51 취득)
   { year: '2021', sem: '2학기', area: '전선', name: '이산수학', cat: '전선', credit: 3, grade: 'A+', prof: '이도현', email: 'dhlee@gachon.ac.kr', phone: '031-750-5501' },
-  { year: '2022', sem: '1학기', area: '전선', name: 'C++', cat: '전선', credit: 3, grade: 'C+', prof: '김영진', email: 'yjkim@gachon.ac.kr', phone: '031-750-5502' },
+  { year: '2022', sem: '1학기', area: '전선', name: 'C++', cat: '전선', credit: 3, grade: 'B+', prof: '김영진', email: 'yjkim@gachon.ac.kr', phone: '031-750-5502' },
   { year: '2022', sem: '1학기', area: '전선', name: '리눅스', cat: '전선', credit: 3, grade: 'A0', prof: '박상훈', email: 'shpark@gachon.ac.kr', phone: '031-750-5503' },
   { year: '2022', sem: '1학기', area: '전선', name: '웹프로그래밍', cat: '전선', credit: 3, grade: 'A0', prof: '최민준', email: 'mjchoi@gachon.ac.kr', phone: '031-750-5504' },
-  { year: '2022', sem: '2학기', area: '전선', name: '데이터통신', cat: '전선', credit: 3, grade: 'C+', prof: '강수진', email: 'sjkang@gachon.ac.kr', phone: '031-750-5505' },
+  { year: '2022', sem: '2학기', area: '전선', name: '데이터통신', cat: '전선', credit: 3, grade: 'B+', prof: '강수진', email: 'sjkang@gachon.ac.kr', phone: '031-750-5505' },
   { year: '2022', sem: '2학기', area: '전선', name: '컴퓨터그래픽스', cat: '전선', credit: 3, grade: 'A0', prof: '정태호', email: 'thjung@gachon.ac.kr', phone: '031-750-5506' },
   { year: '2025', sem: '1학기', area: '전선', name: '소프트웨어공학', cat: '전선', credit: 3, grade: 'B+', prof: '조성민', email: 'smcho@gachon.ac.kr', phone: '031-750-5507' },
   { year: '2025', sem: '1학기', area: '전선', name: '알고리즘', cat: '전선', credit: 3, grade: 'B+', prof: '윤재원', email: 'jwyun@gachon.ac.kr', phone: '031-750-5508' },
-  { year: '2025', sem: '1학기', area: '전선', name: '영상처리', cat: '전선', credit: 3, grade: 'C+', prof: '김정우', email: 'jwkim@gachon.ac.kr', phone: '031-750-5509' },
+  { year: '2025', sem: '1학기', area: '전선', name: '영상처리', cat: '전선', credit: 3, grade: 'B+', prof: '김정우', email: 'jwkim@gachon.ac.kr', phone: '031-750-5509' },
   { year: '2025', sem: '1학기', area: '전선', name: '인공지능개론', cat: '전선', credit: 3, grade: 'A+', prof: '오상엽', email: 'syoh@gachon.ac.kr', phone: '031-750-5510' },
   { year: '2025', sem: '2학기', area: '전선', name: '기계학습프로그래밍', cat: '전선', credit: 3, grade: 'B+', prof: '오상엽', email: 'syoh@gachon.ac.kr', phone: '031-750-5511' },
   { year: '2025', sem: '2학기', area: '전선', name: '데이터처리프로그래밍', cat: '전선', credit: 3, grade: 'A+', prof: '이상민', email: 'smlee@gachon.ac.kr', phone: '031-750-5512' },
@@ -63,6 +63,9 @@ const COURSE_RECORDS = [
   { year: '2026', sem: '1학기', area: '전선', name: '블록체인개론', cat: '전선', credit: 3, grade: 'B+', prof: '이준영', email: 'jylee@gachon.ac.kr', phone: '031-750-5516' },
   { year: '2026', sem: '1학기', area: '전선', name: '웹DB프로그래밍', cat: '전선', credit: 3, grade: 'A0', prof: '박지훈', email: 'jhpark2@gachon.ac.kr', phone: '031-750-5517' },
   { year: '2026', sem: '1학기', area: '전선', name: '종합프로젝트', cat: '전선', credit: 3, grade: 'A0', prof: '오상엽', email: 'syoh@gachon.ac.kr', phone: '031-750-5518' },
+  { year: '2026', sem: '2학기', area: '전선', name: '클라우드 네이티브', cat: '전선', credit: 3, grade: 'A0', retake: 'Y', prof: '하준서', email: 'jsha@gachon.ac.kr', phone: '031-750-5514' },
+  { year: '2026', sem: '2학기', area: '전선', name: '네트워크 보안', cat: '전선', credit: 3, grade: 'A0', prof: '김영진', email: 'yjkim@gachon.ac.kr', phone: '031-750-5519' },
+  { year: '2026', sem: '2학기', area: '전선', name: '정보보호개론', cat: '전선', credit: 3, grade: 'B+', prof: '박상훈', email: 'shpark@gachon.ac.kr', phone: '031-750-5520' },
   // 전필 (24)
   { year: '2021', sem: '1학기', area: '전필', name: '컴퓨터공학개론', cat: '전필', credit: 3, grade: 'A+', prof: '오상엽', email: 'syoh@gachon.ac.kr', phone: '031-750-5601' },
   { year: '2021', sem: '2학기', area: '전필', name: 'C언어', cat: '전필', credit: 3, grade: 'B+', prof: '김영진', email: 'yjkim@gachon.ac.kr', phone: '031-750-5602' },
@@ -444,23 +447,13 @@ function initInfoPage() {
   // 6. 현재학기 성적조회
   const renderCurrentGrade = () => {
     const year = document.getElementById('current-year-select')?.value || '2026';
-    const sem = document.getElementById('current-sem-select')?.value || '1학기';
+    const sem = document.getElementById('current-sem-select')?.value || '2학기';
     const rows = COURSE_RECORDS.filter((c) => c.year === year && c.sem === sem);
     const tbody = document.getElementById('current-grade-tbody');
-    const summaryEl = document.getElementById('current-grade-summary');
     const statusEl = document.getElementById('current-grade-status');
 
-    const stats = computeStats(rows);
-    if (summaryEl) {
-      summaryEl.innerHTML = `
-        <span class="grade-summary-item">조회과목<strong>${stats.count}과목</strong></span>
-        <span class="grade-summary-item">신청학점<strong>${stats.applied}</strong></span>
-        <span class="grade-summary-item">취득학점<strong>${stats.earned}</strong></span>
-        <span class="grade-summary-item">평균평점<strong>${stats.gpa} / 4.50</strong></span>
-      `;
-    }
     if (statusEl) {
-      statusEl.textContent = rows.length > 0 ? `${year}학년도 ${sem} ${rows.length}건이 조회되었습니다.` : '조회된 성적이 없습니다.';
+      statusEl.textContent = rows.length > 0 ? '조회되었습니다.' : '조회된 성적이 없습니다.';
     }
     if (tbody) {
       tbody.innerHTML =
@@ -477,7 +470,7 @@ function initInfoPage() {
                   <td>${c.credit}</td>
                   <td><strong>${c.grade}</strong></td>
                   <td>${pt !== null ? pt.toFixed(1) : '-'}</td>
-                  <td>N</td>
+                  <td>${c.retake || 'N'}</td>
                   <td>${c.prof}</td>
                 </tr>`;
               })
@@ -500,12 +493,12 @@ function initInfoPage() {
       if (tbody) tbody.innerHTML = '';
       if (emptyBox) {
         emptyBox.style.display = 'flex';
-        emptyBox.textContent = `${year}학년도 ${sem} 공시성적 데이터가 없습니다. (2026년 1학기 또는 2025년 등 이전 학기를 선택 후 조회하세요.)`;
+        emptyBox.textContent = `${year}학년도 ${sem} 공시성적 데이터가 없습니다.`;
       }
       if (statusEl) statusEl.textContent = '조회된 공시성적이 없습니다.';
     } else {
       if (emptyBox) emptyBox.style.display = 'none';
-      if (statusEl) statusEl.textContent = `${year}학년도 ${sem} 공시성적 ${rows.length}건이 조회되었습니다.`;
+      if (statusEl) statusEl.textContent = '조회되었습니다.';
       if (tbody) {
         tbody.innerHTML = rows
           .map((c) => {
@@ -516,7 +509,7 @@ function initInfoPage() {
               <td>${c.credit}</td>
               <td><strong>${c.grade}</strong></td>
               <td>${pt !== null ? pt.toFixed(1) : '-'}</td>
-              <td>N</td>
+              <td>${c.retake || 'N'}</td>
               <td>${c.prof}</td>
               <td>${c.email}</td>
               <td>${c.phone}</td>
@@ -543,21 +536,11 @@ function initInfoPage() {
       return true;
     });
 
-    const stats = computeStats(rows);
-    const summaryEl = document.getElementById('all-grade-summary');
     const statusEl = document.getElementById('all-grade-status');
     const tbody = document.getElementById('all-grade-tbody');
 
-    if (summaryEl) {
-      summaryEl.innerHTML = `
-        <span class="grade-summary-item">조회과목<strong>${stats.count}과목</strong></span>
-        <span class="grade-summary-item">신청학점<strong>${stats.applied}</strong></span>
-        <span class="grade-summary-item">취득학점<strong>${stats.earned}</strong></span>
-        <span class="grade-summary-item">평균평점<strong>${stats.gpa} / 4.50</strong></span>
-      `;
-    }
     if (statusEl) {
-      statusEl.textContent = `총 ${stats.count}과목 / 취득학점 ${stats.earned}학점이 조회되었습니다.`;
+      statusEl.textContent = rows.length > 0 ? '조회되었습니다.' : '조회된 성적이 없습니다.';
     }
     if (tbody) {
       tbody.innerHTML =
@@ -584,67 +567,5 @@ function initInfoPage() {
   document.getElementById('btn-all-grade-search')?.addEventListener('click', renderAllGrade);
   document.getElementById('all-keyword-input')?.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') renderAllGrade();
-  });
-
-  // 9. 전체 성적(이수구분별) 보고서 뷰어 모달
-  const reportModal = document.getElementById('report-modal');
-  const buildReportRows = (areas) => {
-    let html = '';
-    areas.forEach((area) => {
-      const items = COURSE_RECORDS.filter((c) => c.area === area);
-      const earned = items.reduce((sum, c) => sum + (c.grade === 'F' ? 0 : c.credit), 0);
-      items.forEach((c) => {
-        html += `<tr>
-          <td>${c.year}</td>
-          <td>${c.sem}</td>
-          <td class="course-name">${c.name}</td>
-          <td>${c.cat}</td>
-          <td>${c.credit}</td>
-          <td>${c.grade}</td>
-        </tr>`;
-      });
-      html += `<tr class="subtotal-row">
-        <td colspan="4" style="text-align:right; padding-right:8px;">${area}</td>
-        <td>${earned}</td>
-        <td></td>
-      </tr>`;
-    });
-    return html;
-  };
-
-  document.getElementById('btn-open-report')?.addEventListener('click', () => {
-    const leftAreas = [
-      '인간과예술',
-      '사회와역사',
-      '자연과학',
-      '세계와언어',
-      '계열교양',
-      '교양필수',
-      '[기초]창의와사고',
-      '일반교양',
-      '[기초]소프트웨어기초',
-      '[기초]사회봉사',
-    ];
-    const rightAreas = ['전선', '전필'];
-    const leftTbody = document.getElementById('report-left-tbody');
-    const rightTbody = document.getElementById('report-right-tbody');
-    if (leftTbody) leftTbody.innerHTML = buildReportRows(leftAreas);
-    if (rightTbody) {
-      rightTbody.innerHTML =
-        buildReportRows(rightAreas) +
-        `<tr class="subtotal-row">
-          <td colspan="4" style="text-align:right; padding-right:8px;">취득학점 계</td>
-          <td>114</td>
-          <td></td>
-        </tr>`;
-    }
-    reportModal?.classList.add('open');
-  });
-
-  document.getElementById('btn-close-report')?.addEventListener('click', () => {
-    reportModal?.classList.remove('open');
-  });
-  reportModal?.addEventListener('click', (e) => {
-    if (e.target === reportModal) reportModal.classList.remove('open');
   });
 }
