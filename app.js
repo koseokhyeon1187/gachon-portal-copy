@@ -59,10 +59,10 @@ const COURSE_RECORDS = [
   { year: '2025', sem: '2학기', area: '전선', name: '데이터처리프로그래밍', cat: '전선', credit: 3, grade: 'A+', prof: '이상민', email: 'smlee@gachon.ac.kr', phone: '031-750-5512' },
   { year: '2025', sem: '2학기', area: '전선', name: '디지털콘텐츠기획', cat: '전선', credit: 3, grade: 'B+', prof: '송혜진', email: 'hjsong@gachon.ac.kr', phone: '031-750-5513' },
   { year: '2025', sem: '2학기', area: '전선', name: '클라우드 네이티브', cat: '전선', credit: 3, grade: 'F', prof: '하준서', email: 'jsha@gachon.ac.kr', phone: '031-750-5514' },
-  { year: '2026', sem: '1학기', area: '전선', name: '모바일프로그래밍', cat: '전선', credit: 3, grade: 'B+', prof: '김동현', email: 'dhkim@gachon.ac.kr', phone: '031-750-5515' },
-  { year: '2026', sem: '1학기', area: '전선', name: '블록체인개론', cat: '전선', credit: 3, grade: 'B+', prof: '이준영', email: 'jylee@gachon.ac.kr', phone: '031-750-5516' },
-  { year: '2026', sem: '1학기', area: '전선', name: '웹DB프로그래밍', cat: '전선', credit: 3, grade: 'A0', prof: '박지훈', email: 'jhpark2@gachon.ac.kr', phone: '031-750-5517' },
-  { year: '2026', sem: '1학기', area: '전선', name: '종합프로젝트', cat: '전선', credit: 3, grade: 'A0', prof: '오상엽', email: 'syoh@gachon.ac.kr', phone: '031-750-5518' },
+  { year: '2026', sem: '1학기', area: '전선', name: '모바일프로그래밍', cat: '전선', credit: 3, grade: 'B+', prof: '이수경', email: '', phone: '' },
+  { year: '2026', sem: '1학기', area: '전선', name: '종합프로젝트', cat: '전선', credit: 3, grade: 'A0', prof: '조영임', email: 'yicho@gachon.ac.kr', phone: '031-750-5800' },
+  { year: '2026', sem: '1학기', area: '전선', name: '블록체인개론', cat: '전선', credit: 3, grade: 'B+', prof: '나경진', email: 'gjna3764@gmail.com', phone: '' },
+  { year: '2026', sem: '1학기', area: '전선', name: '웹DB프로그래밍', cat: '전선', credit: 3, grade: 'A0', prof: '왕보현', email: 'bhwang99@gachon.ac.kr', phone: '0317505750' },
   { year: '2026', sem: '2학기', area: '전선', name: '클라우드 네이티브', cat: '전선', credit: 3, grade: 'A0', retake: 'Y', prof: '하준서', email: 'jsha@gachon.ac.kr', phone: '031-750-5514' },
   { year: '2026', sem: '2학기', area: '전선', name: '네트워크 보안', cat: '전선', credit: 3, grade: 'A0', prof: '김영진', email: 'yjkim@gachon.ac.kr', phone: '031-750-5519' },
   { year: '2026', sem: '2학기', area: '전선', name: '정보보호개론', cat: '전선', credit: 3, grade: 'B+', prof: '박상훈', email: 'shpark@gachon.ac.kr', phone: '031-750-5520' },
@@ -462,16 +462,17 @@ function initInfoPage() {
           : rows
               .map((c) => {
                 const pt = GRADE_POINTS[c.grade];
+                const ptStr = pt !== null && pt !== undefined ? String(pt) : '-';
                 return `<tr>
                   <td>${c.year}</td>
                   <td>${c.sem}</td>
                   <td style="text-align:left;">${c.name}</td>
                   <td>${c.cat}</td>
                   <td>${c.credit}</td>
-                  <td><strong>${c.grade}</strong></td>
-                  <td>${pt !== null ? pt.toFixed(1) : '-'}</td>
-                  <td>${c.retake || 'N'}</td>
-                  <td>${c.prof}</td>
+                  <td>${c.grade}</td>
+                  <td>${ptStr}</td>
+                  <td>${c.retake || 'NOTDATA'}</td>
+                  <td style="text-align:left;">${c.prof}</td>
                 </tr>`;
               })
               .join('');
@@ -503,16 +504,17 @@ function initInfoPage() {
         tbody.innerHTML = rows
           .map((c) => {
             const pt = GRADE_POINTS[c.grade];
+            const ptStr = pt !== null && pt !== undefined ? String(pt) : '-';
             return `<tr>
               <td style="text-align:left;">${c.name}</td>
               <td>${c.cat}</td>
               <td>${c.credit}</td>
-              <td><strong>${c.grade}</strong></td>
-              <td>${pt !== null ? pt.toFixed(1) : '-'}</td>
-              <td>${c.retake || 'N'}</td>
-              <td>${c.prof}</td>
-              <td>${c.email}</td>
-              <td>${c.phone}</td>
+              <td>${c.grade}</td>
+              <td>${ptStr}</td>
+              <td>${c.retake || 'NOTDATA'}</td>
+              <td style="text-align:left;">${c.prof}</td>
+              <td style="text-align:left;">${c.email || ''}</td>
+              <td>${c.phone || ''}</td>
             </tr>`;
           })
           .join('');
@@ -549,6 +551,7 @@ function initInfoPage() {
           : rows
               .map((c) => {
                 const pt = GRADE_POINTS[c.grade];
+                const ptStr = pt !== null && pt !== undefined ? String(pt) : '-';
                 return `<tr>
                   <td>${c.year}</td>
                   <td>${c.sem}</td>
@@ -556,8 +559,8 @@ function initInfoPage() {
                   <td style="text-align:left;">${c.name}</td>
                   <td>${c.cat}</td>
                   <td>${c.credit}</td>
-                  <td style="color:${c.grade === 'F' ? '#d93829' : 'inherit'};"><strong>${c.grade}</strong></td>
-                  <td>${pt !== null ? pt.toFixed(1) : '-'}</td>
+                  <td style="color:${c.grade === 'F' ? '#d93829' : 'inherit'};">${c.grade}</td>
+                  <td>${ptStr}</td>
                 </tr>`;
               })
               .join('');
