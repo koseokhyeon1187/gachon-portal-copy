@@ -331,19 +331,12 @@ function initInfoPage() {
     window.location.href = 'index.html';
   });
 
-  // 1b. Mobile Sidebar Drawer
-  const mobileToggle = document.getElementById('mobile-menu-toggle');
+  // 1b. Nexacro Sidebar Collapse Splitter
   const sidebarEl = document.getElementById('info-sidebar');
-  const backdropEl = document.getElementById('sidebar-backdrop');
-  const closeMobileMenu = () => {
-    sidebarEl?.classList.remove('mobile-open');
-    backdropEl?.classList.remove('open');
-  };
-  mobileToggle?.addEventListener('click', () => {
-    const isOpen = sidebarEl?.classList.toggle('mobile-open');
-    backdropEl?.classList.toggle('open', !!isOpen);
+  const splitterEl = document.getElementById('sidebar-splitter');
+  splitterEl?.addEventListener('click', () => {
+    sidebarEl?.classList.toggle('collapsed');
   });
-  backdropEl?.addEventListener('click', closeMobileMenu);
 
   // 2. Sidebar Accordion
   document.querySelectorAll('.menu-group-btn').forEach((btn) => {
@@ -378,7 +371,6 @@ function initInfoPage() {
     document.querySelectorAll('.menu-leaf-item[data-open-tab]').forEach((item) => {
       item.classList.toggle('active', item.dataset.openTab === tabId);
     });
-    closeMobileMenu();
   };
 
   document.querySelectorAll('.mdi-tab').forEach((tab) => {

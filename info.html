@@ -2,29 +2,20 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=1280, user-scalable=yes" />
   <meta name="theme-color" content="#1b3b7c" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>가천대학교 학사행정시스템</title>
   <meta name="description" content="가천대학교 학사행정시스템 - 학생정보수정 및 성적조회" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="assets/gachon-logo.png" />
-  <link rel="apple-touch-icon" href="assets/gachon-logo.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="info-body">
   <!-- Top Bar -->
   <header class="info-topbar">
     <div class="info-topbar-left">
-      <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="메뉴 열기">
-        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-      </button>
       <a href="index.html" class="info-logo" title="가천포털시스템으로 돌아가기">
-        <img src="assets/gachon-logo.png" alt="가천대학교" class="info-logo-img" />
-        <div class="info-logo-name">
-          <span class="info-logo-kr">가천대학교</span>
-          <span class="info-logo-en">Gachon University</span>
-        </div>
+        <img src="assets/info/logo_gachon.png" alt="가천대학교 Gachon University" style="height:28px; width:auto; display:block;" />
       </a>
       <div class="info-sys-tabs">
         <button type="button" class="info-sys-tab active">학부학사</button>
@@ -34,39 +25,50 @@
 
     <div class="info-topbar-right">
       <div class="info-meta-col">
-        <span style="color:#2b579a; font-weight:600;">최종접속기록</span>
-        <span>컴퓨터공학부(컴퓨터공학전공) 고석현</span>
-      </div>
-      <div class="info-meta-col">
-        <span>[IP] 175.125.160.136</span>
-        <div class="info-session-row">
-          <span>세션 타임 : <strong id="info-timer">29분 39초</strong></span>
-          <button type="button" class="btn-info-extend" id="info-extend-btn">시간연장</button>
+        <span style="color:#4b6cb7; font-weight:600;">최종접속기록</span>
+        <div class="info-meta-line">
+          <img src="assets/info/ico_user.png" alt="" style="height:15px; width:auto;" />
+          <span>컴퓨터공학부(컴퓨터공학전공) | 고석현</span>
         </div>
       </div>
-      <button type="button" class="btn-info-logout" id="info-logout-btn">
-        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="width:17px;height:17px;"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
-        <span>로그아웃</span>
+      <div class="info-meta-col" style="align-self:flex-start; padding-top:6px;">
+        <img src="assets/info/ico_win.png" alt="" style="height:14px; width:auto;" />
+      </div>
+      <div class="info-meta-col">
+        <div class="info-meta-line">
+          <img src="assets/info/ico_ip.png" alt="" style="height:14px; width:auto;" />
+          <span>[IP] 175.125.160.136</span>
+        </div>
+        <div class="info-session-row">
+          <div class="info-meta-line">
+            <img src="assets/info/ico_lock.png" alt="" style="height:14px; width:auto;" />
+            <span>세션 타임 : <strong id="info-timer">29분 51초</strong></span>
+          </div>
+          <button type="button" class="img-btn" id="info-extend-btn" title="시간연장">
+            <img src="assets/info/btn_extend.png" alt="시간연장" style="height:21px; width:auto;" />
+          </button>
+        </div>
+      </div>
+      <button type="button" class="btn-info-logout" id="info-logout-btn" title="로그아웃">
+        <img src="assets/info/btn_logout.png" alt="로그아웃" />
       </button>
     </div>
   </header>
 
   <!-- Main Workspace -->
   <div class="info-workspace">
-    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
-
     <!-- Left Sidebar -->
     <aside class="info-sidebar" id="info-sidebar" aria-label="학사행정 메뉴">
       <div class="sidebar-search-bar">
         <input type="text" class="sidebar-search-input" id="menu-search-input" placeholder="메뉴명을 입력하세요." />
-        <button type="button" class="sidebar-mode-btn" style="background:#b03a2e;" title="전체 메뉴">
-          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:12px;height:12px;"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+        <button type="button" class="img-btn" title="전체 메뉴">
+          <img src="assets/info/mode_list.png" alt="메뉴" style="height:22px; width:auto;" />
         </button>
-        <button type="button" class="sidebar-mode-btn" style="background:#d68910;" title="그리드 보기">
-          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:12px;height:12px;"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <button type="button" class="img-btn" title="그리드 보기">
+          <img src="assets/info/mode_grid.png" alt="그리드" style="height:22px; width:auto;" />
         </button>
-        <button type="button" class="sidebar-mode-btn" style="background:#7d9b38;" title="즐겨찾기">
-          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:12px;height:12px;"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+        <button type="button" class="img-btn" title="즐겨찾기">
+          <img src="assets/info/mode_fav.png" alt="즐겨찾기" style="height:22px; width:auto;" />
         </button>
       </div>
       <div class="sidebar-menu-title">MENU</div>
@@ -101,14 +103,14 @@
           </ul>
         </li>
         <li>
-          <button type="button" class="menu-group-btn" data-group="grade"><span>⌄</span> 성적관리(GRADE-)</button>
-          <ul class="menu-sub-list open" data-group-list="grade">
+          <button type="button" class="menu-group-btn" data-group="grade"><span>›</span> 성적관리(GRADE-)</button>
+          <ul class="menu-sub-list" data-group-list="grade">
             <li class="menu-sub-item">
-              <svg class="svg-icon" viewBox="0 0 24 24" fill="#d9b343" stroke="#b59028" stroke-width="1.5" style="width:13px;height:13px;"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              <img src="assets/info/ico_folder_closed.png" alt="" style="height:12px; width:auto;" />
               수업만족도(NEW)
             </li>
             <li class="menu-sub-item active-parent">
-              <svg class="svg-icon" viewBox="0 0 24 24" fill="#e5c158" stroke="#b59028" stroke-width="1.5" style="width:13px;height:13px;"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              <img src="assets/info/ico_folder_open.png" alt="" style="height:12px; width:auto;" />
               성적조회
             </li>
             <ul class="menu-leaf-list">
@@ -128,6 +130,13 @@
       </ul>
     </aside>
 
+    <!-- Nexacro Sidebar Collapse Splitter -->
+    <div class="sidebar-splitter" id="sidebar-splitter" title="메뉴 접기/펼치기">
+      <button type="button" class="sidebar-collapse-btn" id="sidebar-collapse-btn" aria-label="메뉴 접기/펼치기">
+        <img src="assets/info/sidebar_collapse.png" alt="◀" />
+      </button>
+    </div>
+
     <!-- Main MDI Content -->
     <main class="info-main">
       <!-- MDI Tab Bar -->
@@ -137,27 +146,29 @@
             <span>학생정보수정</span>
             <span class="mdi-tab-close" data-close-tab="student-info">✕</span>
           </div>
-          <div class="mdi-tab" data-tab="current-grade">
+          <div class="mdi-tab" data-tab="current-grade" style="display:none;">
             <span>현재학기 성적조회</span>
             <span class="mdi-tab-close" data-close-tab="current-grade">✕</span>
           </div>
-          <div class="mdi-tab" data-tab="public-grade">
-            <span>공시성적조회</span>
-            <span class="mdi-tab-close" data-close-tab="public-grade">✕</span>
-          </div>
-          <div class="mdi-tab" data-tab="all-grade">
+          <div class="mdi-tab" data-tab="all-grade" style="display:none;">
             <span>전체성적조회</span>
             <span class="mdi-tab-close" data-close-tab="all-grade">✕</span>
           </div>
+          <div class="mdi-tab" data-tab="public-grade" style="display:none;">
+            <span>공시성적조회</span>
+            <span class="mdi-tab-close" data-close-tab="public-grade">✕</span>
+          </div>
         </div>
         <div class="mdi-tools">
-          <button type="button" class="mdi-tool-btn" title="즐겨찾기">
-            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+          <button type="button" class="img-btn" title="즐겨찾기">
+            <img src="assets/info/mdi_fav.png" alt="즐겨찾기" style="height:21px; width:auto;" />
           </button>
-          <button type="button" class="mdi-tool-btn" id="mdi-refresh-btn" title="새로고침">
-            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+          <button type="button" class="img-btn" id="mdi-refresh-btn" title="새로고침">
+            <img src="assets/info/mdi_ref.png" alt="새로고침" style="height:21px; width:auto;" />
           </button>
-          <button type="button" class="mdi-tool-btn" id="mdi-close-all-btn" title="모두 닫기">✕</button>
+          <button type="button" class="img-btn" id="mdi-close-all-btn" title="모두 닫기">
+            <img src="assets/info/mdi_cls.png" alt="닫기" style="height:21px; width:auto;" />
+          </button>
         </div>
       </div>
 
@@ -165,7 +176,7 @@
       <section class="info-screen active" id="screen-student-info">
         <div class="breadcrumb-row">
           <div class="breadcrumb-text">
-            <span style="color:#5b8ec9;">●</span>
+            <img src="assets/info/ico_breadcrumb.png" alt="" style="height:14px; width:auto;" />
             <span>학적관리 &gt; 학생화면</span>
           </div>
           <span class="status-msg" id="student-status-msg">조회되었습니다.</span>
@@ -180,29 +191,30 @@
             <div class="filter-group">
               <label class="filter-label">학번/성명<span class="req-star">*</span></label>
               <input type="text" class="info-input" value="202135907" readonly style="width:86px;" />
-              <button type="button" class="btn-icon-sq" title="학생 검색">
-                <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="width:12px;height:12px;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <button type="button" class="img-btn" title="학생 검색">
+                <img src="assets/info/btn_search_sq.png" alt="검색" style="height:23px; width:auto;" />
               </button>
               <input type="text" class="info-input" value="고석현" readonly style="width:85px;" />
             </div>
           </div>
-          <button type="button" class="btn-search" id="btn-student-search">
-            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            조회
+          <button type="button" class="img-btn" id="btn-student-search" title="조회">
+            <img src="assets/info/btn_lookup.png" alt="조회" style="height:24px; width:auto;" />
           </button>
         </div>
 
         <div class="sub-section-header">
-          <div class="sub-section-title">학생정보수정</div>
-          <button type="button" class="btn-save" id="btn-student-save">저장</button>
+          <div class="sub-section-title">
+            <img src="assets/info/ico_sub_arrow.png" alt="" style="height:13px; width:auto;" />
+            <span>학생정보수정</span>
+          </div>
+          <button type="button" class="img-btn" id="btn-student-save" title="저장">
+            <img src="assets/info/btn_save.png" alt="저장" style="height:24px; width:auto;" />
+          </button>
         </div>
 
         <div class="student-card-grid">
           <div class="student-photo-box">
-            <div class="photo-placeholder">
-              <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:32px;height:32px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-              <span>증명사진</span>
-            </div>
+            <img src="assets/info/student_photo.png" alt="고석현 증명사진" class="student-photo-img" />
           </div>
           <table class="info-kv-table">
             <tbody>
@@ -264,8 +276,11 @@
                 <th>거주지 우편번호</th>
                 <td style="display:flex; align-items:center; gap:2px;">
                   <input type="text" id="zip-input" value="01191" readonly style="width:85px;" />
-                  <button type="button" class="btn-icon-sq" title="우편번호 검색">
-                    <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="width:12px;height:12px;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <button type="button" class="img-btn" title="우편번호 검색">
+                    <img src="assets/info/btn_search_sq.png" alt="검색" style="height:23px; width:auto;" />
+                  </button>
+                  <button type="button" class="img-btn" title="초기화">
+                    <img src="assets/info/btn_reset_sq.png" alt="초기화" style="height:23px; width:auto;" />
                   </button>
                 </td>
                 <th>주소</th>
@@ -307,7 +322,7 @@
       <section class="info-screen" id="screen-current-grade">
         <div class="breadcrumb-row">
           <div class="breadcrumb-text">
-            <span style="color:#5b8ec9;">●</span>
+            <img src="assets/info/ico_breadcrumb.png" alt="" style="height:14px; width:auto;" />
             <span>성적관리(GRADE-) &gt; 현재학기 성적조회</span>
           </div>
           <span class="status-msg" id="current-grade-status">조회되었습니다.</span>
@@ -334,17 +349,22 @@
             <div class="filter-group">
               <label class="filter-label">학번/성명<span class="req-star">*</span></label>
               <input type="text" class="info-input" value="202135907" readonly style="width:86px;" />
+              <button type="button" class="img-btn" title="학생 검색">
+                <img src="assets/info/btn_search_sq.png" alt="검색" style="height:23px; width:auto;" />
+              </button>
               <input type="text" class="info-input" value="고석현" readonly style="width:85px;" />
             </div>
           </div>
-          <button type="button" class="btn-search" id="btn-current-grade-search">
-            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            조회
+          <button type="button" class="img-btn" id="btn-current-grade-search" title="조회">
+            <img src="assets/info/btn_lookup.png" alt="조회" style="height:24px; width:auto;" />
           </button>
         </div>
 
         <div class="sub-section-header">
-          <div class="sub-section-title">현재학기 성적조회</div>
+          <div class="sub-section-title">
+            <img src="assets/info/ico_sub_arrow.png" alt="" style="height:13px; width:auto;" />
+            <span>현재학기 성적조회</span>
+          </div>
           <span style="color:#d93829; font-size:12px;">※ 수업만족도 조사 완료 후 성적 열람이 가능합니다.</span>
         </div>
 
@@ -364,7 +384,7 @@
       <section class="info-screen" id="screen-public-grade">
         <div class="breadcrumb-row">
           <div class="breadcrumb-text">
-            <span style="color:#5b8ec9;">●</span>
+            <img src="assets/info/ico_breadcrumb.png" alt="" style="height:14px; width:auto;" />
             <span>성적관리(GRADE-) &gt; 성적조회</span>
           </div>
           <span class="status-msg" id="grade-status-msg"></span>
@@ -391,21 +411,20 @@
             <div class="filter-group">
               <label class="filter-label">학번/성명<span class="req-star">*</span></label>
               <input type="text" class="info-input" value="202135907" readonly style="width:86px;" />
+              <button type="button" class="img-btn" title="학생 검색">
+                <img src="assets/info/btn_search_sq.png" alt="검색" style="height:23px; width:auto;" />
+              </button>
               <input type="text" class="info-input" value="고석현" readonly style="width:85px;" />
             </div>
           </div>
-          <button type="button" class="btn-search" id="btn-grade-search">
-            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            조회
+          <button type="button" class="img-btn" id="btn-grade-search" title="조회">
+            <img src="assets/info/btn_lookup.png" alt="조회" style="height:24px; width:auto;" />
           </button>
         </div>
 
         <div class="student-card-grid">
           <div class="student-photo-box">
-            <div class="photo-placeholder">
-              <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:32px;height:32px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-              <span>NO IMAGE</span>
-            </div>
+            <img src="assets/info/no_image.png" alt="NO IMAGE" class="student-photo-img" />
           </div>
           <table class="info-kv-table">
             <tbody>
@@ -446,7 +465,10 @@
         </div>
 
         <div class="sub-section-header" style="margin-top:12px;">
-          <div class="sub-section-title">공시성적조회</div>
+          <div class="sub-section-title">
+            <img src="assets/info/ico_sub_arrow.png" alt="" style="height:13px; width:auto;" />
+            <span>공시성적조회</span>
+          </div>
           <span style="color:#d93829; font-size:12px;">※ 학부생 성적조회 프로그램입니다. 대학원생은 학사행정시스템 접속 후 확인 바랍니다.</span>
         </div>
 
@@ -468,14 +490,14 @@
             <tbody id="public-grade-tbody"></tbody>
           </table>
         </div>
-        <div class="grade-empty-area" id="public-grade-empty">조회된 공시성적이 없습니다. (2026년 1학기 또는 이전 학기를 선택 후 조회하세요.)</div>
+        <div class="grade-empty-area" id="public-grade-empty">조회된 공시성적이 없습니다. (2026년 1학기 또는 2학기 선택 후 조회하세요.)</div>
       </section>
 
       <!-- Screen 4: 전체성적조회 -->
       <section class="info-screen" id="screen-all-grade">
         <div class="breadcrumb-row">
           <div class="breadcrumb-text">
-            <span style="color:#5b8ec9;">●</span>
+            <img src="assets/info/ico_breadcrumb.png" alt="" style="height:14px; width:auto;" />
             <span>성적관리(GRADE-) &gt; 전체성적조회</span>
           </div>
           <span class="status-msg" id="all-grade-status">조회되었습니다.</span>
@@ -517,12 +539,9 @@
               <input type="text" id="all-keyword-input" class="info-input" placeholder="과목명 검색" style="width:120px;" />
             </div>
           </div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button type="button" class="btn-search" id="btn-all-grade-search">
-              <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              조회
-            </button>
-          </div>
+          <button type="button" class="img-btn" id="btn-all-grade-search" title="조회">
+            <img src="assets/info/btn_lookup.png" alt="조회" style="height:24px; width:auto;" />
+          </button>
         </div>
 
         <div class="table-scroll-wrap">
